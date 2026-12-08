@@ -452,4 +452,121 @@
     if (!inStream) return false;
     return !isPointInSafeZone(px, py, river);
   }
+
+  function damagePlayer(reasonMsg, knockX = 0, knockY = 0) {
+    if (player.invulnTimer > 0) return;
+    player.invulnTimer = 1.25;
+    runtime.mistakes += 1;
+    runtime.score = Math.max(0, runtime.score - 45);
+    window.SoundEngine.playHit();
+    spawnBurst(player.x, player.y, "#ff6b7d", 14, 90);
+    spawnRipple(player.x, player.y, "#ff6b7d", 42);
+
+    if (knockX !== 0 || knockY !== 0) {
+      player.x = Math.max(24, Math.min(CANVAS_W - 24, player.x + knockX));
+      player.y = Math.max(24, Math.min(CANVAS_H - 24, player.y + knockY));
+    }
+
+    if (runtime.maxHealth > 0) {
+      runtime.health -= 1;
+      showToast(reasonMsg, true, 2.2);
+      updateHUD();
+      if (runtime.health <= 0) {
+        triggerGameOver(
+          levelData.isMistakeHealth
+            ? "Too many wrong altar sequences! The Guardian sealed the grove."
+            : "Your spirit light faded from forest hazards."
+        );
+      }
+    } else {
+      showToast(reasonMsg, true, 2.2);
+    }
+  }
+
+  // =========================================================================
+  // UPDATE LOOP
+  // =========================================================================
+  function update(dt) {
+    globalTime += dt;
+
+    // Update ambient fireflies always (menu + game)
+    for (const f of fireflies) {
+      f.x += f.vx * dt + Math.sin(globalTime * 0.9 + f.phase) * 8 * dt;
+      f.y += f.vy * dt + Math.cos(globalTime * 0.8 + f.phase) * 8 * dt;
+      if (f.x < -10) f.x = CANVAS_W + 10;
+      if (f.x > CANVAS_W + 10) f.x = -10;
+      if (f.y < -10) f.y = CANVAS_H + 10;
+      if (f.y > CANVAS_H + 10) f.y = -10;
+    }
+
+    if (gameState === "finale") {
+      finaleTimer -= dt;
+      if (Math.random() < 0.75) {
+        spawnBurst(
+          levelData.shrine.x + (Math.random() - 0.5) * 80,
+          levelData.shrine.y + (Math.random() - 0.5) * 60,
+          Math.random() < 0.5 ? "#ffe27a" : "#78ffd6",
+          4,
+          120
+        );
+      }
+      updateParticles(dt);
+      if (finaleTimer <= 0) {
+        showFinalVictoryScreen();
+      }
+      return;
+    }
+
+    if (gameState !== "playing") return;
+
+    // Toast timeout
+    if (toastTimer > 0) {
+      toastTimer -= dt;
+      if (toastTimer <= 0) {
+        gameToast.classList.add("hidden");
+      }
+    }
+
+    // Timer countdown
+    runtime.timeLeft -= dt;
+    runtime.timeUsed += dt;
+    if (runtime.timeLeft <= 0) {
+      runtime.timeLeft = 0;
+      updateHUD();
+      triggerGameOver("Time ran out before you awakened the hidden shrine!");
+      return;
+    }
+
+    if (player.invulnTimer > 0) {
+      player.invulnTimer -= dt;
+    }
+
+    // Player input movement
+    let mx = 0;
+    let my = 0;
+    if (keys["ArrowUp"] || keys["KeyW"]) my -= 1;
+    if (keys["ArrowDown"] || keys["KeyS"]) my += 1;
+    if (keys["ArrowLeft"] || keys["KeyA"]) mx -= 1;
+    if (keys["ArrowRight"] || keys["KeyD"]) mx += 1;
+
+    player.moving = mx !== 0 || my !== 0;
+    if (player.moving) {
+      const len = Math.hypot(mx, my);
+      mx /= len;
+      my /= len;
+      player.dirX = mx;
+      player.dirY = my;
+      player.walkPhase += dt * 11;
+      player.x += mx * player.speed * dt;
+      player.y += my * player.speed * dt;
+
+      if (Math.random() < 0.35) {
+        runtime.particles.push({
+          x: player.x - mx * 8 + (Math.random() - 0.5) * 8,
+          y: player.y + 8,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -10 - Math.random() * 14,
+          r: 1.8,
+          life: 0.4,
+          maxLife: 0.4,
 })();
