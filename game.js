@@ -1417,4 +1417,131 @@
     ctx.fillStyle = "#a24cff";
     ctx.beginPath();
     ctx.arc(x, y + 1, r * 0.72, Math.PI, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    // Glowing spots
+    ctx.fillStyle = "#a9ff7d";
+    ctx.beginPath();
+    ctx.arc(x - 5, y - 4, 2.5, 0, Math.PI * 2);
+    ctx.arc(x + 4, y - 6, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawMovingBranch(b) {
+    const ang = b.angleBase + Math.sin(globalTime * b.speed) * b.swingAmp;
+    const tipX = b.x + Math.cos(ang) * b.length;
+    const tipY = b.y + Math.sin(ang) * b.length;
+
+    // Pivot stump
+    ctx.fillStyle = "#3f2a19";
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sweeping branch
+    ctx.strokeStyle = "#5c3b21";
+    ctx.lineWidth = 9;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(b.x, b.y);
+    ctx.lineTo(tipX, tipY);
+    ctx.stroke();
+
+    // Glowing crimson warning thorns along branch
+    ctx.fillStyle = "#ff687c";
+    for (let f = 0.35; f <= 1; f += 0.3) {
+      ctx.beginPath();
+      ctx.arc(b.x + (tipX - b.x) * f, b.y + (tipY - b.y) * f, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawLitPathRibbon() {
+    const lit = runtime.trueLights.filter((l) => l.lit);
+    if (lit.length < 2) return;
+    ctx.save();
+    ctx.strokeStyle = "rgba(128, 255, 217, 0.35)";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    lit.forEach((l, i) => {
+      if (i === 0) ctx.moveTo(l.x, l.y);
+      else ctx.lineTo(l.x, l.y);
+    });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawTrueLight(tl) {
+    // Calm, steady double-pulse golden-cyan light
+    const pulse = 0.78 + 0.22 * Math.sin(globalTime * 2.6 + tl.pulseOffset);
+    const radius = tl.lit ? 34 : 28 * pulse;
+
+    const grad = ctx.createRadialGradient(tl.x, tl.y, 2, tl.x, tl.y, radius);
+    if (tl.lit) {
+      grad.addColorStop(0, "rgba(255, 246, 175, 0.98)");
+      grad.addColorStop(0.45, "rgba(115, 255, 210, 0.58)");
+      grad.addColorStop(1, "rgba(115, 255, 210, 0)");
+    } else {
+      grad.addColorStop(0, "rgba(255, 232, 130, 0.95)");
+      grad.addColorStop(0.5, "rgba(102, 242, 255, 0.48)");
+      grad.addColorStop(1, "rgba(102, 242, 255, 0)");
+    }
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(tl.x, tl.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Steady core orb
+    ctx.fillStyle = "#fff8cf";
+    ctx.beginPath();
+    ctx.arc(tl.x, tl.y, tl.lit ? 6 : 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2 calm orbiting fireflies (recognizable true-light signature!)
+    for (let i = 0; i < 2; i++) {
+      const a = globalTime * 2.2 + i * Math.PI + tl.pulseOffset;
+      const fx = tl.x + Math.cos(a) * 14;
+      const fy = tl.y + Math.sin(a) * 14;
+      ctx.fillStyle = "#88ffe0";
+      ctx.beginPath();
+      ctx.arc(fx, fy, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawFalseLight(fl) {
+    // Erratic flickering crimson-violet illusion
+    const flicker = 0.45 + 0.55 * Math.abs(Math.sin(globalTime * 11 + fl.phase) * Math.cos(globalTime * 6.5));
+    const jitterX = Math.sin(globalTime * 19 + fl.phase) * 2.5;
+    const jitterY = Math.cos(globalTime * 17 + fl.phase) * 2.5;
+    const dim = fl.cooldown > 0 ? 0.3 : 1;
+    const radius = 25 * flicker * dim;
+
+    const grad = ctx.createRadialGradient(
+      fl.x + jitterX,
+      fl.y + jitterY,
+      1,
+      fl.x + jitterX,
+      fl.y + jitterY,
+      Math.max(4, radius)
+    );
+    grad.addColorStop(0, `rgba(255, 130, 175, ${0.9 * dim})`);
+    grad.addColorStop(0.5, `rgba(195, 70, 220, ${0.42 * dim})`);
+    grad.addColorStop(1, "rgba(195, 70, 220, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(fl.x + jitterX, fl.y + jitterY, Math.max(4, radius), 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = `rgba(255, 165, 195, ${flicker * dim})`;
+    ctx.beginPath();
+    ctx.arc(fl.x + jitterX, fl.y + jitterY, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawCollectible(c) {
+    const bob = Math.sin(globalTime * 3.2 + c.id) * 4;
+    const cy = c.y + bob;
 })();
