@@ -983,4 +983,145 @@
 
   // =========================================================================
   // CANVAS RENDERING
+  // =========================================================================
+  function render() {
+    if (gameState === "menu" || gameState === "levels" || gameState === "instructions") {
+      renderMenuBackdrop();
+      return;
+    }
+    if (!levelData || !runtime) return;
+
+    renderLevelScene();
+  }
+
+  function renderMenuBackdrop() {
+    const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
+    grad.addColorStop(0, "#0b291e");
+    grad.addColorStop(0.6, "#061812");
+    grad.addColorStop(1, "#030b08");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    // Soft glowing horizon mist
+    const mist = ctx.createRadialGradient(480, 260, 40, 480, 280, 440);
+    mist.addColorStop(0, "rgba(105, 247, 200, 0.14)");
+    mist.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    // Distant silhouette shrine
+    drawShrine(480, 200, 28, true, false);
+
+    // Decorative surrounding trees
+    const menuTrees = [
+      { x: 90, y: 120, r: 42 }, { x: 165, y: 260, r: 38 }, { x: 85, y: 470, r: 45 },
+      { x: 245, y: 495, r: 36 }, { x: 870, y: 120, r: 42 }, { x: 795, y: 265, r: 38 },
+      { x: 875, y: 475, r: 46 }, { x: 715, y: 500, r: 36 }
+    ];
+    for (const t of menuTrees) drawTree(t.x, t.y, t.r);
+
+    // Fireflies
+    drawFireflies();
+  }
+
+  function renderLevelScene() {
+    const th = levelData.theme;
+    // 1. Lush forest floor gradient
+    const bg = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
+    bg.addColorStop(0, th.bgTop);
+    bg.addColorStop(1, th.bgBottom);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    // Subtle mossy grass patches
+    ctx.fillStyle = th.fogColor;
+    for (let i = 0; i < 8; i++) {
+      const gx = 90 + ((i * 223) % 800);
+      const gy = 80 + ((i * 157) % 440);
+      ctx.beginPath();
+      ctx.ellipse(gx, gy, 110, 62, (i * 0.4) % Math.PI, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 2. Winding stone/moss path along pathWaypoints
+    if (levelData.pathWaypoints && levelData.pathWaypoints.length > 1) {
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = th.pathColor;
+      ctx.lineWidth = 44;
+      ctx.beginPath();
+      levelData.pathWaypoints.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+
+      // Inner stepping dust line
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.lineWidth = 18;
+      ctx.setLineDash([10, 14]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Glowing flowers
+    for (const fl of decorFlowers) {
+      if (isPointInRiverWater(fl.x, fl.y, levelData.river)) continue;
+      const glow = 0.45 + 0.35 * Math.sin(globalTime * 2.2 + fl.phase);
+      ctx.fillStyle = fl.color;
+      ctx.globalAlpha = glow;
+      ctx.beginPath();
+      ctx.arc(fl.x, fl.y, fl.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 4. Enchanted River (Level 6 & 10)
+    if (levelData.river) {
+      drawRiver(levelData.river);
+    }
+
+    // 5. Ancient Stone Walls (Level 8 & 10)
+    for (const w of levelData.walls) {
+      drawStoneWall(w);
+    }
+
+    // 6. Ancient Pillars (Level 5)
+    if (levelData.pillars) {
+      for (const p of levelData.pillars) {
+        drawPillar(p);
+      }
+    }
+
+    // 7. Rocks
+    for (const r of levelData.rocks) {
+      drawRock(r.x, r.y, r.r);
+    }
+
+    // 8. Hazards: Thorns, Poison Mushrooms, Moving Branches
+    for (const thn of levelData.thorns) drawThorns(thn.x, thn.y, thn.r);
+    for (const m of levelData.mushrooms) drawMushroom(m.x, m.y, m.r);
+    for (const b of levelData.branches) drawMovingBranch(b);
+
+    // 9. Illuminated path ribbon between lit true lights
+    drawLitPathRibbon();
+
+    // 10. True & False Magical Lights
+    for (const fl of runtime.falseLights) drawFalseLight(fl);
+    for (const tl of runtime.trueLights) drawTrueLight(tl);
+
+    // 11. Lanterns (Level 7 & 10)
+    for (const l of runtime.lanterns) drawLantern(l);
+
+    // 12. Runes (Level 8 & 10)
+    for (const r of runtime.runes) drawRune(r);
+
+    // 13. Memory Puzzle Altars & Guardian Beam (Level 9)
+    if (levelData.memoryPuzzle) {
+      drawMemoryAltars();
+    }
+    if (levelData.guardian) {
+      drawGuardian(levelData.guardian);
+    }
 })();
