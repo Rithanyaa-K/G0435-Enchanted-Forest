@@ -202,4 +202,125 @@
   function startLevel(idx) {
     currentLevelIdx = idx;
     const template = window.ENCHANTED_LEVELS[idx];
+    levelData = JSON.parse(JSON.stringify(template)); // Fresh deep clone
+
+    player = {
+      x: levelData.start.x,
+      y: levelData.start.y,
+      r: 14,
+      speed: 215,
+      dirX: 1,
+      dirY: 0,
+      walkPhase: 0,
+      moving: false,
+      invulnTimer: 0,
+      lastSafeX: levelData.start.x,
+      lastSafeY: levelData.start.y
+    };
+
+    runtime = {
+      score: 0,
+      timeLeft: levelData.timeLimit,
+      timeUsed: 0,
+      health: levelData.health,
+      maxHealth: levelData.health,
+      mistakes: 0,
+      trueLights: (levelData.trueLights || []).map((l, i) => ({
+        ...l,
+        id: i,
+        lit: false,
+        pulseOffset: i * 0.7
+      })),
+      falseLights: (levelData.falseLights || []).map((l, i) => ({
+        ...l,
+        id: i,
+        cooldown: 0,
+        phase: i * 1.3
+      })),
+      collectibles: (levelData.collectibles || []).map((c) => ({
+        ...c,
+        collected: false
+      })),
+      lanterns: (levelData.lanterns || []).map((l) => ({
+        ...l,
+        lit: false
+      })),
+      runes: (levelData.runes || []).map((r) => ({
+        ...r,
+        active: false
+      })),
+      nextRuneOrder: 1,
+      particles: [],
+      ripples: [],
+      shrineUnlocked: false,
+      memoryState: null
+    };
+
+    // Initialize Level 9 Memory Puzzle
+    if (levelData.memoryPuzzle) {
+      runtime.memoryState = {
+        phase: "wait", // wait -> demo -> input -> solved
+        timer: 0.9,
+        demoIdx: 0,
+        demoLitOn: false,
+        inputIdx: 0,
+        activeAltar: -1,
+        solvedAltars: new Set()
+      };
+    }
+
+    // Check if Shrine starts unlocked
+    runtime.shrineUnlocked = computeShrineUnlocked();
+
+    gameState = "playing";
+    hideAllScreens();
+    hud.classList.remove("hidden");
+    updateHUD();
+    showToast(`Level ${levelData.id}: ${levelData.hint}`, false, 4.2);
+  }
+
+  function computeShrineUnlocked() {
+    const s = levelData.shrine;
+    if (s.requiresCollectibles) {
+      const got = runtime.collectibles.filter((c) => c.collected).length;
+      if (got < s.requiresCollectibles) return false;
+    }
+    if (s.requiresRunes) {
+      const allRunes = runtime.runes.every((r) => r.active);
+      if (!allRunes) return false;
+    }
+    if (s.requiresMemory && runtime.memoryState) {
+      if (runtime.memoryState.phase !== "solved") return false;
+    }
+    return true;
+  }
+
+  function updateHUD() {
+    if (!levelData || !runtime) return;
+    hudLevel.textContent = `${levelData.id} / 10`;
+    hudLevelName.textContent = levelData.name;
+    hudObjective.textContent = levelData.objective;
+    hudScore.textContent = Math.max(0, Math.round(runtime.score));
+
+    const t = Math.max(0, Math.ceil(runtime.timeLeft));
+    const mins = String(Math.floor(t / 60)).padStart(2, "0");
+    const secs = String(t % 60).padStart(2, "0");
+    hudTimer.textContent = `${mins}:${secs}`;
+    hudTimer.style.color = t <= 15 ? "#ff7c8d" : "#f5d16c";
+
+    // Health / Mistakes
+    if (runtime.maxHealth > 0) {
+      hudHealthWrap.classList.remove("hidden");
+      hudHealthLabel.textContent = levelData.isMistakeHealth ? "TRIES" : "HEALTH";
+      const full = "♥".repeat(Math.max(0, runtime.health));
+      const empty = "♡".repeat(Math.max(0, runtime.maxHealth - runtime.health));
+      hudHealth.textContent = full + empty;
+    } else {
+      hudHealthWrap.classList.add("hidden");
+    }
+
+    // Collectibles / Runes / Lanterns counter
+    if (runtime.collectibles.length > 0) {
+      hudCollectWrap.classList.remove("hidden");
+      hudCollectLabel.textContent = "RELICS";
 })();
