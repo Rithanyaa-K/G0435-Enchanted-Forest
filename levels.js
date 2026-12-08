@@ -190,6 +190,81 @@
       rocks: [
         { x: 635, y: 425, r: 26 }, { x: 685, y: 205, r: 24 },
         { x: 330, y: 305, r: 22 }, { x: 825, y: 200, r: 22 }
+      ],
+      walls: [],
+      thorns: [],
+      mushrooms: [],
+      branches: [],
+      collectibles: [],
+      river: null,
+      darkness: false,
+      lanterns: [],
+      shadows: [],
+      runes: [],
+      guardian: null,
+      memoryPuzzle: null
+    },
+
+    // =========================================================================
+    // LEVEL 4 – The Dangerous Forest
+    // =========================================================================
+    {
+      id: 4,
+      name: "The Dangerous Forest",
+      objective: "Follow the magical lights while avoiding thorns, spores, and moving branches.",
+      hint: "Watch moving thorny branches and glowing purple spore mushrooms—your health is limited!",
+      timeLimit: 105,
+      health: 4,
+      theme: {
+        bgTop: "#1a2314",
+        bgBottom: "#0b1208",
+        pathColor: "rgba(145, 160, 105, 0.2)",
+        fogColor: "rgba(130, 235, 110, 0.06)",
+        ambientColor: "#a9ff75"
+      },
+      start: { x: 85, y: 500 },
+      shrine: { x: 865, y: 105, radius: 30 },
+      pathWaypoints: [
+        { x: 85, y: 500 },
+        { x: 280, y: 500 },
+        { x: 280, y: 270 },
+        { x: 520, y: 270 },
+        { x: 520, y: 460 },
+        { x: 750, y: 460 },
+        { x: 750, y: 170 },
+        { x: 865, y: 105 }
+      ],
+      trueLights: [
+        { x: 185, y: 500 },
+        { x: 280, y: 390 },
+        { x: 350, y: 270 },
+        { x: 520, y: 345 },
+        { x: 625, y: 460 },
+        { x: 750, y: 325 },
+        { x: 790, y: 175 }
+      ],
+      falseLights: [
+        { x: 180, y: 250 },
+        { x: 640, y: 145 }
+      ],
+      trees: [
+        { x: 165, y: 375, r: 34 }, { x: 165, y: 140, r: 36 },
+        { x: 395, y: 395, r: 36 }, { x: 395, y: 140, r: 34 },
+        { x: 635, y: 285, r: 36 }, { x: 870, y: 345, r: 36 },
+        { x: 870, y: 485, r: 36 }, { x: 75, y: 85, r: 32 }
+      ],
+      rocks: [
+        { x: 75, y: 295, r: 22 }, { x: 520, y: 120, r: 24 }, { x: 640, y: 540, r: 22 }
+      ],
+      walls: [],
+      thorns: [
+        { x: 225, y: 430, r: 24 },
+        { x: 335, y: 335, r: 24 },
+        { x: 465, y: 205, r: 24 },
+        { x: 580, y: 395, r: 24 },
+        { x: 690, y: 385, r: 24 },
+        { x: 815, y: 245, r: 24 }
+      ],
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
