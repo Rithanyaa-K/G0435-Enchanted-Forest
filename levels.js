@@ -342,6 +342,94 @@
         { x: 155, y: 120, r: 34 }, { x: 155, y: 475, r: 34 },
         { x: 365, y: 135, r: 34 }, { x: 365, y: 385, r: 32 },
         { x: 585, y: 115, r: 34 }, { x: 585, y: 380, r: 34 },
+        { x: 810, y: 125, r: 34 }, { x: 810, y: 475, r: 34 }
+      ],
+      rocks: [
+        { x: 260, y: 430, r: 22 }, { x: 480, y: 145, r: 24 }, { x: 715, y: 430, r: 24 }
+      ],
+      walls: [],
+      thorns: [
+        { x: 315, y: 225, r: 22 }, { x: 540, y: 450, r: 22 }, { x: 750, y: 215, r: 22 }
+      ],
+      mushrooms: [
+        { x: 195, y: 380, r: 20 }, { x: 425, y: 225, r: 20 }, { x: 635, y: 320, r: 20 }
+      ],
+      branches: [],
+      river: null,
+      darkness: false,
+      lanterns: [],
+      shadows: [],
+      runes: [],
+      guardian: null,
+      memoryPuzzle: null
+    },
+
+    // =========================================================================
+    // LEVEL 6 – The Enchanted River
+    // =========================================================================
+    {
+      id: 6,
+      name: "The Enchanted River",
+      objective: "Cross the magical river using bridges and lit stepping stones.",
+      hint: "Stay on wooden bridges and lit stepping stones! Deep water drains health and washes you back.",
+      timeLimit: 115,
+      health: 4,
+      theme: {
+        bgTop: "#0b272a",
+        bgBottom: "#061519",
+        pathColor: "rgba(110, 195, 195, 0.2)",
+        fogColor: "rgba(80, 235, 255, 0.08)",
+        ambientColor: "#6beeff"
+      },
+      start: { x: 95, y: 300 },
+      shrine: { x: 865, y: 300, radius: 30 },
+      pathWaypoints: [
+        { x: 95, y: 300 },
+        { x: 255, y: 155 },
+        { x: 475, y: 155 },
+        { x: 475, y: 300 },
+        { x: 675, y: 445 },
+        { x: 865, y: 300 }
+      ],
+      trueLights: [
+        { x: 175, y: 225 },
+        { x: 270, y: 155 },
+        { x: 480, y: 155 },
+        { x: 480, y: 300 },
+        { x: 675, y: 445 },
+        { x: 785, y: 365 }
+      ],
+      falseLights: [
+        { x: 275, y: 455 },
+        { x: 665, y: 155 }
+      ],
+      river: {
+        // Two flowing streams creating an island in the middle!
+        streams: [
+          { x: 295, y: 0, w: 120, h: 600 },
+          { x: 545, y: 0, w: 120, h: 600 }
+        ],
+        // Safe crossing points (bridges + stepping stones)
+        safeZones: [
+          // West river crossings: Bridge at top, stepping stones across middle
+          { type: "bridge", x: 285, y: 125, w: 140, h: 64, label: "North Bridge" },
+          { type: "stone", x: 300, y: 300, r: 34 },
+          { type: "stone", x: 355, y: 300, r: 34 },
+          { type: "stone", x: 410, y: 300, r: 34 },
+          // East river crossings: Stepping stones across middle + bridge at south
+          { type: "stone", x: 550, y: 300, r: 34 },
+          { type: "stone", x: 605, y: 315, r: 34 },
+          { type: "stone", x: 660, y: 335, r: 34 },
+          { type: "bridge", x: 535, y: 415, w: 140, h: 64, label: "South Bridge" }
+        ],
+        // Moving magical lights gliding across the safe sequence
+        movingLights: [
+          { points: [{ x: 285, y: 157 }, { x: 425, y: 157 }], speed: 0.7 },
+          { points: [{ x: 300, y: 300 }, { x: 410, y: 300 }, { x: 480, y: 300 }, { x: 550, y: 300 }, { x: 660, y: 335 }], speed: 0.42 },
+          { points: [{ x: 535, y: 447 }, { x: 675, y: 447 }], speed: 0.7 }
+        ]
+      },
+      trees: [
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
