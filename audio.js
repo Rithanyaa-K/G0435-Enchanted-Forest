@@ -122,5 +122,41 @@
     }
 
     stopMusic() {
+      this.isPlayingMusic = false;
+      if (this.musicTimer) {
+        clearInterval(this.musicTimer);
+        this.musicTimer = null;
+      }
+      this.padOscs.forEach(({ osc }) => {
+        try {
+          osc.stop();
+        } catch (_) {}
+      });
+      this.padOscs = [];
+    }
+
+    playLightStep(stepIdx = 0) {
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77];
+      const base = notes[stepIdx % notes.length];
+      this.playTone(base, 0.35, "sine", 0.18, 0);
+      this.playTone(base * 1.5, 0.45, "triangle", 0.09, 0.05);
+    }
+
+    playCollect() {
+      this.playTone(659.25, 0.22, "sine", 0.22, 0);
+      this.playTone(880.0, 0.26, "sine", 0.22, 0.07);
+      this.playTone(1174.66, 0.42, "triangle", 0.18, 0.14);
+    }
+
+    playRune(order = 1) {
+      const base = 440 * Math.pow(1.122, order);
+      this.playTone(base, 0.3, "triangle", 0.22, 0);
+      this.playTone(base * 1.5, 0.45, "sine", 0.16, 0.06);
+    }
+
+    playLantern() {
+      this.playTone(392.0, 0.35, "triangle", 0.2, 0);
+      this.playTone(587.33, 0.5, "sine", 0.2, 0.06);
+      this.playTone(783.99, 0.65, "sine", 0.15, 0.12);
   window.SoundEngine = new SoundEngine();
 })();
