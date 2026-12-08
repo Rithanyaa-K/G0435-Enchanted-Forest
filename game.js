@@ -1544,4 +1544,78 @@
   function drawCollectible(c) {
     const bob = Math.sin(globalTime * 3.2 + c.id) * 4;
     const cy = c.y + bob;
+
+    const g = ctx.createRadialGradient(c.x, cy, 3, c.x, cy, 28);
+    g.addColorStop(0, c.color);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(c.x, cy, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Diamond crystal
+    ctx.save();
+    ctx.translate(c.x, cy);
+    ctx.rotate(Math.sin(globalTime * 2 + c.id) * 0.25);
+    ctx.fillStyle = c.color;
+    ctx.beginPath();
+    ctx.moveTo(0, -13);
+    ctx.lineTo(10, 0);
+    ctx.lineTo(0, 13);
+    ctx.lineTo(-10, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLantern(l) {
+    // Post
+    ctx.fillStyle = "#4b3828";
+    ctx.fillRect(l.x - 4, l.y - 4, 8, 18);
+
+    if (l.lit) {
+      const g = ctx.createRadialGradient(l.x, l.y - 8, 3, l.x, l.y - 8, 44);
+      g.addColorStop(0, "rgba(255, 236, 145, 0.95)");
+      g.addColorStop(1, "rgba(255, 200, 90, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(l.x, l.y - 8, 44, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Lantern housing
+    ctx.fillStyle = l.lit ? "#ffe788" : "#5e7482";
+    ctx.beginPath();
+    ctx.roundRect(l.x - 9, l.y - 18, 18, 18, 4);
+    ctx.fill();
+    ctx.strokeStyle = l.lit ? "#fff7d0" : "#9cb8c9";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  function drawRune(r) {
+    const pulse = r.active ? 1.12 : 0.9 + 0.1 * Math.sin(globalTime * 3 + r.order);
+    const g = ctx.createRadialGradient(r.x, r.y, 4, r.x, r.y, r.r * 1.65 * pulse);
+    g.addColorStop(0, r.active ? r.color : "rgba(180, 210, 230, 0.35)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, r.r * 1.65 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = r.active ? "rgba(25, 65, 58, 0.95)" : "rgba(28, 38, 48, 0.9)";
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = r.active ? "#ffffff" : r.color;
+    ctx.lineWidth = r.active ? 3 : 2;
+    ctx.stroke();
+
+    ctx.fillStyle = r.active ? "#ffffff" : r.color;
+    ctx.font = "bold 17px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
 })();
