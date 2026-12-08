@@ -1211,4 +1211,86 @@
     ctx.fill();
 
     const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 3, x, y, r);
+    grad.addColorStop(0, "#708580");
+    grad.addColorStop(1, "#364542");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * 0.82, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Moss highlight
+    ctx.fillStyle = "rgba(74, 168, 114, 0.55)";
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.22, y - r * 0.28, r * 0.48, r * 0.26, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawStoneWall(w) {
+    ctx.fillStyle = "rgba(0,0,0,0.4)";
+    ctx.fillRect(w.x + 4, w.y + 5, w.w, w.h);
+
+    const grad = ctx.createLinearGradient(w.x, w.y, w.x + w.w, w.y + w.h);
+    grad.addColorStop(0, "#4c5c63");
+    grad.addColorStop(1, "#2a353b");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(w.x, w.y, w.w, w.h, 6);
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(130, 235, 200, 0.28)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Carved stone brick lines
+    ctx.strokeStyle = "rgba(15, 22, 26, 0.45)";
+    ctx.lineWidth = 1;
+    if (w.w > w.h) {
+      for (let bx = w.x + 28; bx < w.x + w.w - 8; bx += 32) {
+        ctx.beginPath();
+        ctx.moveTo(bx, w.y + 3);
+        ctx.lineTo(bx, w.y + w.h - 3);
+        ctx.stroke();
+      }
+    } else {
+      for (let by = w.y + 28; by < w.y + w.h - 8; by += 32) {
+        ctx.beginPath();
+        ctx.moveTo(w.x + 3, by);
+        ctx.lineTo(w.x + w.w - 3, by);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawPillar(p) {
+    ctx.fillStyle = "rgba(0,0,0,0.35)";
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y + 12, 20, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#485963";
+    ctx.beginPath();
+    ctx.roundRect(p.x - 13, p.y - 22, 26, 36, 5);
+    ctx.fill();
+    ctx.strokeStyle = "#7cf5ff";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#8cf8ff";
+    ctx.font = "bold 16px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(p.symbol, p.x, p.y - 4);
+  }
+
+  function drawRiver(river) {
+    for (const st of river.streams) {
+      const wg = ctx.createLinearGradient(st.x, 0, st.x + st.w, 0);
+      wg.addColorStop(0, "#0b3b4c");
+      wg.addColorStop(0.5, "#156d82");
+      wg.addColorStop(1, "#0b3b4c");
+      ctx.fillStyle = wg;
+      ctx.fillRect(st.x, st.y, st.w, st.h);
+
+      // Animated water current lines
+      ctx.strokeStyle = "rgba(130, 245, 255, 0.32)";
 })();
