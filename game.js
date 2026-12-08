@@ -156,4 +156,50 @@
     const totalBest = Object.values(saveData.bestScores).reduce((a, b) => a + b, 0);
     document.getElementById("menu-progress-summary").textContent =
       `Unlocked: ${saveData.unlockedLevel} / 10 Levels • Total Best: ${totalBest}`;
+  }
+
+  function renderLevelGrid() {
+    const grid = document.getElementById("levels-grid");
+    grid.innerHTML = "";
+    window.ENCHANTED_LEVELS.forEach((lvl, idx) => {
+      const unlocked = lvl.id <= saveData.unlockedLevel;
+      const best = saveData.bestScores[lvl.id] || 0;
+      const stars = saveData.stars[lvl.id] || 0;
+      const completed = stars > 0;
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "level-card" + (unlocked ? "" : " locked") + (completed ? " completed" : "");
+      card.disabled = !unlocked;
+
+      const starText = "★".repeat(stars) + "☆".repeat(3 - stars);
+      card.innerHTML = `
+        <div class="level-card-top">
+          <span>LEVEL ${lvl.id}</span>
+          <span>${unlocked ? (completed ? "✓" : "✦") : "🔒"}</span>
+        </div>
+        <div class="level-card-title">${lvl.name}</div>
+        <div class="level-card-meta">
+          <span class="level-card-stars">${unlocked ? starText : "Locked"}</span>
+          <span>${best > 0 ? best + " pts" : "--"}</span>
+        </div>
+      `;
+
+      if (unlocked) {
+        card.addEventListener("click", () => {
+          window.SoundEngine.init();
+          window.SoundEngine.startMusic();
+          withTransition(() => startLevel(idx));
+        });
+      }
+      grid.appendChild(card);
+    });
+  }
+
+  // =========================================================================
+  // LEVEL INITIALIZATION
+  // =========================================================================
+  function startLevel(idx) {
+    currentLevelIdx = idx;
+    const template = window.ENCHANTED_LEVELS[idx];
 })();
