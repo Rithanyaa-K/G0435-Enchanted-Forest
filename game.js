@@ -890,4 +890,97 @@
   function updateParticles(dt) {
     for (let i = runtime.particles.length - 1; i >= 0; i--) {
       const p = runtime.particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) runtime.particles.splice(i, 1);
+    }
+    for (let i = runtime.ripples.length - 1; i >= 0; i--) {
+      const rp = runtime.ripples[i];
+      rp.r += 75 * dt;
+      rp.alpha = Math.max(0, 1 - rp.r / rp.maxR);
+      if (rp.r >= rp.maxR) runtime.ripples.splice(i, 1);
+    }
+  }
+
+  // =========================================================================
+  // WIN / LOSE / PROGRESSION
+  // =========================================================================
+  function completeCurrentLevel() {
+    const timeBonus = Math.round(runtime.timeLeft * 6);
+    const completionBonus = 250 + levelData.id * 50;
+    const accuracyBonus = runtime.mistakes === 0 ? 150 : 0;
+    const finalScore = Math.max(100, Math.round(runtime.score + timeBonus + completionBonus + accuracyBonus));
+    runtime.score = finalScore;
+
+    const timeRatio = runtime.timeLeft / levelData.timeLimit;
+    let stars = 1;
+    if (timeRatio >= 0.45 && runtime.mistakes <= 1) stars = 3;
+    else if (timeRatio >= 0.2) stars = 2;
+
+    const prevBest = saveData.bestScores[levelData.id] || 0;
+    saveData.bestScores[levelData.id] = Math.max(prevBest, finalScore);
+    saveData.stars[levelData.id] = Math.max(saveData.stars[levelData.id] || 0, stars);
+    if (levelData.id >= saveData.unlockedLevel && levelData.id < 10) {
+      saveData.unlockedLevel = levelData.id + 1;
+    }
+    persistSave();
+
+    if (levelData.id === 10) {
+      // Grand Level 10 Victory Animation!
+      gameState = "finale";
+      finaleTimer = 2.6;
+      hud.classList.add("hidden");
+      gameToast.classList.add("hidden");
+      window.SoundEngine.playVictory();
+      spawnBurst(levelData.shrine.x, levelData.shrine.y, "#ffe27a", 50, 175);
+      spawnRipple(levelData.shrine.x, levelData.shrine.y, "#78ffd6", 260);
+      return;
+    }
+
+    gameState = "win";
+    window.SoundEngine.playLevelComplete();
+    hud.classList.add("hidden");
+    gameToast.classList.add("hidden");
+
+    document.getElementById("win-title").textContent = `Level ${levelData.id}: ${levelData.name}`;
+    document.getElementById("win-stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+    document.getElementById("win-score").textContent = finalScore;
+    document.getElementById("win-time").textContent = formatTime(runtime.timeUsed);
+    document.getElementById("win-collected").textContent =
+      runtime.collectibles.length > 0
+        ? `${runtime.collectibles.filter((c) => c.collected).length} / ${runtime.collectibles.length}`
+        : `${runtime.trueLights.filter((l) => l.lit).length} / ${runtime.trueLights.length} Lights`;
+    document.getElementById("win-best").textContent = saveData.bestScores[levelData.id];
+
+    showScreen("win");
+  }
+
+  function showFinalVictoryScreen() {
+    gameState = "victory";
+    const totalScore = Object.values(saveData.bestScores).reduce((a, b) => a + b, 0);
+    const totalStars = Object.values(saveData.stars).reduce((a, b) => a + b, 0);
+    document.getElementById("vic-score").textContent = runtime.score;
+    document.getElementById("vic-total").textContent = totalScore;
+    document.getElementById("vic-stars").textContent = `${totalStars} / 30`;
+    document.getElementById("vic-time").textContent = formatTime(runtime.timeUsed);
+    showScreen("victory");
+  }
+
+  function triggerGameOver(reason) {
+    gameState = "lose";
+    window.SoundEngine.playGameOver();
+    hud.classList.add("hidden");
+    gameToast.classList.add("hidden");
+    document.getElementById("lose-reason").textContent = reason;
+    showScreen("lose");
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.round(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  // =========================================================================
+  // CANVAS RENDERING
 })();
