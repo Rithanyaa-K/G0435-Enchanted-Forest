@@ -398,4 +398,58 @@
 
   function resolveCircleRect(px, py, pr, rect) {
     const closestX = Math.max(rect.x, Math.min(px, rect.x + rect.w));
+    const closestY = Math.max(rect.y, Math.min(py, rect.y + rect.h));
+    const dx = px - closestX;
+    const dy = py - closestY;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < pr * pr) {
+      const d = Math.sqrt(d2);
+      if (d > 0.0001) {
+        const push = pr - d;
+        return { x: px + (dx / d) * push, y: py + (dy / d) * push };
+      } else {
+        // Inside rect center fallback
+        return { x: px, y: rect.y - pr };
+      }
+    }
+    return { x: px, y: py };
+  }
+
+  function distPointToSegment(px, py, x1, y1, x2, y2) {
+    const vx = x2 - x1;
+    const vy = y2 - y1;
+    const len2 = vx * vx + vy * vy;
+    if (len2 === 0) return Math.hypot(px - x1, py - y1);
+    let t = ((px - x1) * vx + (py - y1) * vy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (x1 + t * vx), py - (y1 + t * vy));
+  }
+
+  function isPointInSafeZone(px, py, river) {
+    for (const z of river.safeZones) {
+      if (z.type === "bridge") {
+        if (px >= z.x && px <= z.x + z.w && py >= z.y && py <= z.y + z.h) {
+          return true;
+        }
+      } else if (z.type === "stone") {
+        if (dist(px, py, z.x, z.y) <= z.r + 5) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function isPointInRiverWater(px, py, river) {
+    if (!river) return false;
+    let inStream = false;
+    for (const st of river.streams) {
+      if (px >= st.x && px <= st.x + st.w && py >= st.y && py <= st.y + st.h) {
+        inStream = true;
+        break;
+      }
+    }
+    if (!inStream) return false;
+    return !isPointInSafeZone(px, py, river);
+  }
 })();
