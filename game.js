@@ -661,4 +661,48 @@
       }
     }
 
+    // Hazards: Poisonous Mushrooms
+    for (const m of levelData.mushrooms) {
+      const sporeR = m.r * (0.88 + 0.16 * Math.sin(globalTime * 3.2 + m.x));
+      if (dist(player.x, player.y, m.x, m.y) <= player.r + sporeR) {
+        const dx = player.x - m.x;
+        const dy = player.y - m.y;
+        const d = Math.max(1, Math.hypot(dx, dy));
+        damagePlayer("Toxic mushroom spores drained your health!", (dx / d) * 26, (dy / d) * 26);
+        if (gameState !== "playing") return;
+      }
+    }
+
+    // Hazards: Moving Branches
+    for (const b of levelData.branches) {
+      const ang = b.angleBase + Math.sin(globalTime * b.speed) * b.swingAmp;
+      const tipX = b.x + Math.cos(ang) * b.length;
+      const tipY = b.y + Math.sin(ang) * b.length;
+      if (distPointToSegment(player.x, player.y, b.x, b.y, tipX, tipY) <= player.r + 7) {
+        damagePlayer("Struck by a swaying thorny branch!");
+        if (gameState !== "playing") return;
+      }
+    }
+
+    // Hazards: Moving Shadow Wraiths (Level 7 & 10)
+    for (const sh of levelData.shadows) {
+      const t = 0.5 + 0.5 * Math.sin(globalTime * sh.speed);
+      const sx = sh.x1 + (sh.x2 - sh.x1) * t;
+      const sy = sh.y1 + (sh.y2 - sh.y1) * t;
+      if (dist(player.x, player.y, sx, sy) <= player.r + sh.r) {
+        damagePlayer("Touched by a wandering Shadow Wraith!");
+        if (gameState !== "playing") return;
+      }
+    }
+
+    // Hazards: Guardian Orbiting Wisps (Level 9 & 10)
+    if (levelData.guardian) {
+      const g = levelData.guardian;
+      const solved =
+        (runtime.memoryState && runtime.memoryState.phase === "solved") ||
+        (g.passive && runtime.shrineUnlocked);
+      if (!solved) {
+        for (let i = 0; i < g.orbCount; i++) {
+          const ang = globalTime * g.orbSpeed + (i * Math.PI * 2) / g.orbCount;
+          const ox = g.x + Math.cos(ang) * g.orbRadius;
 })();
