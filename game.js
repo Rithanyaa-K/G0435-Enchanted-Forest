@@ -1,0 +1,109 @@
+// G0435: Enchanted Forest - Complete 2D HTML5 Game Engine & Renderer
+(function () {
+  const CANVAS_W = 960;
+  const CANVAS_H = 600;
+  const SAVE_KEY = "g0435_enchanted_forest_save_v1";
+
+  const canvas = document.getElementById("game-canvas");
+  const ctx = canvas.getContext("2d");
+
+  // Offscreen canvas for darkness mask (Level 7 & 10)
+  const darkCanvas = document.createElement("canvas");
+  darkCanvas.width = CANVAS_W;
+  darkCanvas.height = CANVAS_H;
+  const darkCtx = darkCanvas.getContext("2d");
+
+  // UI Elements
+  const hud = document.getElementById("hud");
+  const hudLevel = document.getElementById("hud-level");
+  const hudLevelName = document.getElementById("hud-level-name");
+  const hudObjective = document.getElementById("hud-objective");
+  const hudScore = document.getElementById("hud-score");
+  const hudTimer = document.getElementById("hud-timer");
+  const hudHealthWrap = document.getElementById("hud-health-wrap");
+  const hudHealthLabel = document.getElementById("hud-health-label");
+  const hudHealth = document.getElementById("hud-health");
+  const hudCollectWrap = document.getElementById("hud-collect-wrap");
+  const hudCollectLabel = document.getElementById("hud-collect-label");
+  const hudCollect = document.getElementById("hud-collect");
+  const hudProgressFill = document.getElementById("hud-progress-fill");
+  const gameToast = document.getElementById("game-toast");
+  const curtain = document.getElementById("transition-curtain");
+
+  const screens = {
+    menu: document.getElementById("screen-menu"),
+    levels: document.getElementById("screen-levels"),
+    instructions: document.getElementById("screen-instructions"),
+    pause: document.getElementById("screen-pause"),
+    win: document.getElementById("screen-win"),
+    lose: document.getElementById("screen-lose"),
+    victory: document.getElementById("screen-victory")
+  };
+
+  // Game State
+  let gameState = "menu"; // menu | playing | paused | win | lose | victory | finale
+  let currentLevelIdx = 0;
+  let levelData = null;
+  let lastTime = 0;
+  let globalTime = 0;
+  let toastTimer = 0;
+  let finaleTimer = 0;
+
+  // Player & Runtime Entities
+  const keys = {};
+  let player = null;
+  let runtime = null;
+
+  // Ambient Menu / Forest Particles
+  const fireflies = Array.from({ length: 46 }, () => createFirefly());
+  const decorFlowers = generateDecorFlowers();
+
+  // Save Data
+  let saveData = loadSave();
+
+  function defaultSave() {
+    return {
+      unlockedLevel: 1,
+      bestScores: {},
+      stars: {},
+      soundEnabled: true
+    };
+  }
+
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return defaultSave();
+      const parsed = JSON.parse(raw);
+      return {
+        unlockedLevel: Math.max(1, Math.min(10, parsed.unlockedLevel || 1)),
+        bestScores: parsed.bestScores || {},
+        stars: parsed.stars || {},
+        soundEnabled: parsed.soundEnabled !== false
+      };
+    } catch (_) {
+      return defaultSave();
+    }
+  }
+
+  function persistSave() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
+    } catch (_) {}
+  }
+
+  function createFirefly() {
+    return {
+      x: Math.random() * CANVAS_W,
+      y: Math.random() * CANVAS_H,
+      vx: (Math.random() - 0.5) * 24,
+      vy: (Math.random() - 0.5) * 18,
+      r: 1.5 + Math.random() * 2.4,
+      phase: Math.random() * Math.PI * 2,
+      hue: Math.random() < 0.65 ? "#80ffd9" : "#ffe07d"
+    };
+  }
+
+  function generateDecorFlowers() {
+    const items = [];
+})();
