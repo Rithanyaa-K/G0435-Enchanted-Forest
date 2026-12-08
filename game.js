@@ -806,4 +806,62 @@
     updateParticles(dt);
     updateHUD();
   }
+
+  function updateMemoryPuzzle(dt) {
+    const ms = runtime.memoryState;
+    const mp = levelData.memoryPuzzle;
+    if (ms.phase === "solved") return;
+
+    if (ms.phase === "wait") {
+      ms.timer -= dt;
+      if (ms.timer <= 0) {
+        ms.phase = "demo";
+        ms.demoIdx = 0;
+        ms.demoLitOn = true;
+        ms.timer = 0.72;
+        const targetAltar = mp.altars[mp.sequence[0]];
+        ms.activeAltar = targetAltar.id;
+        window.SoundEngine.playRune(1);
+        showToast("Watch the Guardian's 4-altar light sequence carefully!", false, 3.0);
+      }
+      return;
+    }
+
+    if (ms.phase === "demo") {
+      ms.timer -= dt;
+      if (ms.timer <= 0) {
+        if (ms.demoLitOn) {
+          ms.demoLitOn = false;
+          ms.activeAltar = -1;
+          ms.timer = 0.28;
+        } else {
+          ms.demoIdx += 1;
+          if (ms.demoIdx >= mp.sequence.length) {
+            ms.phase = "input";
+            ms.inputIdx = 0;
+            ms.activeAltar = -1;
+            showToast("Your turn! Step onto the 4 altars in the same order.", false, 3.2);
+          } else {
+            ms.demoLitOn = true;
+            const altId = mp.sequence[ms.demoIdx];
+            ms.activeAltar = altId;
+            ms.timer = 0.72;
+            window.SoundEngine.playRune(ms.demoIdx + 1);
+          }
+        }
+      }
+      return;
+    }
+
+    if (ms.phase === "input") {
+      for (const alt of mp.altars) {
+        if (
+          !ms.solvedAltars.has(alt.id) &&
+          dist(player.x, player.y, alt.x, alt.y) <= player.r + alt.r
+        ) {
+          const expectedId = mp.sequence[ms.inputIdx];
+          if (alt.id === expectedId) {
+            ms.solvedAltars.add(alt.id);
+            ms.inputIdx += 1;
+            runtime.score += 140;
 })();
