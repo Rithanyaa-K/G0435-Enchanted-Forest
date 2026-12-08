@@ -430,6 +430,78 @@
         ]
       },
       trees: [
+        { x: 115, y: 95, r: 34 }, { x: 115, y: 495, r: 36 },
+        { x: 220, y: 525, r: 32 }, { x: 480, y: 65, r: 30 },
+        { x: 480, y: 535, r: 30 }, { x: 845, y: 95, r: 36 },
+        { x: 845, y: 505, r: 36 }
+      ],
+      rocks: [
+        { x: 210, y: 330, r: 22 }, { x: 480, y: 225, r: 20 }, { x: 755, y: 235, r: 22 }
+      ],
+      walls: [],
+      thorns: [
+        { x: 480, y: 390, r: 22 }, { x: 755, y: 455, r: 22 }
+      ],
+      mushrooms: [
+        { x: 205, y: 115, r: 20 }, { x: 760, y: 135, r: 20 }
+      ],
+      branches: [],
+      collectibles: [],
+      darkness: false,
+      lanterns: [],
+      shadows: [],
+      runes: [],
+      guardian: null,
+      memoryPuzzle: null
+    },
+
+    // =========================================================================
+    // LEVEL 7 – The Shadow Forest
+    // =========================================================================
+    {
+      id: 7,
+      name: "The Shadow Forest",
+      objective: "Light the magical lanterns to push back the darkness and avoid shadow wraiths.",
+      hint: "Approach glowing Lanterns to ignite them and reveal the hidden trail. Dodge moving shadow wraiths!",
+      timeLimit: 120,
+      health: 4,
+      darkness: true,
+      visionRadius: 115,
+      theme: {
+        bgTop: "#0e1120",
+        bgBottom: "#05060d",
+        pathColor: "rgba(120, 125, 195, 0.16)",
+        fogColor: "rgba(135, 110, 255, 0.06)",
+        ambientColor: "#9f9cff"
+      },
+      start: { x: 85, y: 505 },
+      shrine: { x: 865, y: 105, radius: 30 },
+      pathWaypoints: [
+        { x: 85, y: 505 },
+        { x: 245, y: 470 },
+        { x: 255, y: 245 },
+        { x: 480, y: 220 },
+        { x: 515, y: 445 },
+        { x: 735, y: 430 },
+        { x: 755, y: 165 },
+        { x: 865, y: 105 }
+      ],
+      trueLights: [
+        { x: 170, y: 485 },
+        { x: 250, y: 350 },
+        { x: 375, y: 230 },
+        { x: 500, y: 340 },
+        { x: 635, y: 440 },
+        { x: 745, y: 285 },
+        { x: 810, y: 140 }
+      ],
+      falseLights: [
+        { x: 110, y: 245 },
+        { x: 625, y: 125 }
+      ],
+      lanterns: [
+        { id: 1, x: 250, y: 465, lightRadius: 185, lit: false },
+        { id: 2, x: 265, y: 225, lightRadius: 185, lit: false },
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
