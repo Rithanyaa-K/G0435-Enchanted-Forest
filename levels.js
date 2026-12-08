@@ -50,6 +50,79 @@
       thorns: [],
       mushrooms: [],
       branches: [],
+      collectibles: [],
+      river: null,
+      darkness: false,
+      lanterns: [],
+      shadows: [],
+      runes: [],
+      guardian: null,
+      memoryPuzzle: null
+    },
+
+    // =========================================================================
+    // LEVEL 2 – The Winding Trail
+    // =========================================================================
+    {
+      id: 2,
+      name: "The Winding Trail",
+      objective: "Navigate the winding turns around trees and mossy boulders.",
+      hint: "Follow the winding chain of true lights around each bend to locate the Shrine.",
+      timeLimit: 90,
+      health: 0,
+      theme: {
+        bgTop: "#0b2824",
+        bgBottom: "#061614",
+        pathColor: "rgba(116, 175, 160, 0.2)",
+        fogColor: "rgba(90, 225, 255, 0.06)",
+        ambientColor: "#7be8ff"
+      },
+      start: { x: 85, y: 110 },
+      shrine: { x: 865, y: 485, radius: 30 },
+      pathWaypoints: [
+        { x: 85, y: 110 },
+        { x: 230, y: 110 },
+        { x: 230, y: 480 },
+        { x: 480, y: 480 },
+        { x: 480, y: 120 },
+        { x: 730, y: 120 },
+        { x: 730, y: 485 },
+        { x: 865, y: 485 }
+      ],
+      trueLights: [
+        { x: 185, y: 110 },
+        { x: 230, y: 235 },
+        { x: 230, y: 385 },
+        { x: 350, y: 480 },
+        { x: 480, y: 390 },
+        { x: 480, y: 225 },
+        { x: 590, y: 120 },
+        { x: 730, y: 215 },
+        { x: 730, y: 380 },
+        { x: 800, y: 485 }
+      ],
+      falseLights: [],
+      trees: [
+        // Barrier 1 between x=85 and x=230..480
+        { x: 105, y: 240, r: 34 }, { x: 105, y: 345, r: 34 }, { x: 105, y: 455, r: 36 },
+        { x: 355, y: 115, r: 36 }, { x: 355, y: 215, r: 38 }, { x: 355, y: 320, r: 36 },
+        { x: 355, y: 395, r: 28 },
+        // Barrier 2 between x=480 and x=730
+        { x: 605, y: 225, r: 36 }, { x: 605, y: 325, r: 38 }, { x: 605, y: 430, r: 36 },
+        { x: 605, y: 525, r: 34 },
+        // Outer scenic trees
+        { x: 865, y: 110, r: 34 }, { x: 865, y: 220, r: 36 }, { x: 865, y: 335, r: 34 },
+        { x: 355, y: 35, r: 28 }, { x: 230, y: 565, r: 28 }, { x: 480, y: 30, r: 28 }
+      ],
+      rocks: [
+        { x: 155, y: 185, r: 20 }, { x: 295, y: 270, r: 22 }, { x: 415, y: 175, r: 20 },
+        { x: 545, y: 365, r: 22 }, { x: 665, y: 275, r: 20 }, { x: 805, y: 165, r: 24 }
+      ],
+      walls: [],
+      thorns: [],
+      mushrooms: [],
+      branches: [],
+      collectibles: [],
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
