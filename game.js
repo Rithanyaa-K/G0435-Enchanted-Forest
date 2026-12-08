@@ -1618,4 +1618,96 @@
     ctx.font = "bold 17px Georgia, serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
+    ctx.fillText(r.symbol, r.x, r.y);
+
+    // Order number badge
+    ctx.fillStyle = "#e8f8f5";
+    ctx.font = "bold 10px sans-serif";
+    ctx.fillText(String(r.order), r.x, r.y + r.r + 10);
+  }
+
+  function drawMemoryAltars() {
+    const mp = levelData.memoryPuzzle;
+    const ms = runtime.memoryState;
+    for (const alt of mp.altars) {
+      const isLit = ms.activeAltar === alt.id || ms.solvedAltars.has(alt.id) || ms.phase === "solved";
+      const rad = isLit ? alt.r * 1.9 : alt.r * 1.25;
+      const g = ctx.createRadialGradient(alt.x, alt.y, 4, alt.x, alt.y, rad);
+      g.addColorStop(0, isLit ? alt.color : "rgba(150, 170, 200, 0.25)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(alt.x, alt.y, rad, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isLit ? alt.color : "#232a3d";
+      ctx.beginPath();
+      ctx.arc(alt.x, alt.y, alt.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isLit ? "#ffffff" : alt.color;
+      ctx.lineWidth = isLit ? 3 : 2;
+      ctx.stroke();
+
+      ctx.fillStyle = isLit ? "#0b1218" : alt.color;
+      ctx.font = "bold 18px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(alt.symbol, alt.x, alt.y);
+
+      // Guardian beam during demo
+      if (ms.phase === "demo" && ms.activeAltar === alt.id && levelData.guardian) {
+        ctx.save();
+        ctx.strokeStyle = alt.color;
+        ctx.lineWidth = 4;
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.moveTo(levelData.guardian.x, levelData.guardian.y);
+        ctx.lineTo(alt.x, alt.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  function drawGuardian(g) {
+    const solved =
+      (runtime.memoryState && runtime.memoryState.phase === "solved") ||
+      (g.passive && runtime.shrineUnlocked);
+    const pulse = 1 + 0.08 * Math.sin(globalTime * 2.8);
+
+    // Aura
+    const aura = ctx.createRadialGradient(g.x, g.y, 6, g.x, g.y, g.r * 2.2 * pulse);
+    aura.addColorStop(0, solved ? "rgba(120, 255, 205, 0.5)" : "rgba(195, 130, 255, 0.45)");
+    aura.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(g.x, g.y, g.r * 2.2 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Guardian Spirit Stone / Stag Core
+    ctx.fillStyle = solved ? "#2b6e57" : "#3a2559";
+    ctx.beginPath();
+    ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = solved ? "#8bffdc" : "#df9eff";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Glowing eyes
+    ctx.fillStyle = solved ? "#a8ffe4" : "#ffd86b";
+    ctx.beginPath();
+    ctx.arc(g.x - 8, g.y - 4, 3.5, 0, Math.PI * 2);
+    ctx.arc(g.x + 8, g.y - 4, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Orbiting sentinel wisps (while active)
+    if (!solved) {
+      for (let i = 0; i < g.orbCount; i++) {
+        const ang = globalTime * g.orbSpeed + (i * Math.PI * 2) / g.orbCount;
+        const ox = g.x + Math.cos(ang) * g.orbRadius;
+        const oy = g.y + Math.sin(ang) * g.orbRadius;
+
+        const og = ctx.createRadialGradient(ox, oy, 2, ox, oy, 16);
+        og.addColorStop(0, "#ffd2ff");
+        og.addColorStop(0.5, "rgba(255, 95, 155, 0.6)");
 })();
