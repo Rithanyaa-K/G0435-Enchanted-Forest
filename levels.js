@@ -676,6 +676,144 @@
       trees: [
         { x: 95, y: 105, r: 36 }, { x: 95, y: 495, r: 36 },
         { x: 475, y: 65, r: 30 }, { x: 475, y: 535, r: 30 },
+        { x: 855, y: 105, r: 36 }, { x: 855, y: 495, r: 36 }
+      ],
+      rocks: [
+        { x: 215, y: 120, r: 20 }, { x: 215, y: 480, r: 20 },
+        { x: 745, y: 120, r: 20 }, { x: 745, y: 480, r: 20 }
+      ],
+      walls: [],
+      thorns: [],
+      mushrooms: [],
+      branches: [],
+      collectibles: [],
+      river: null,
+      darkness: false,
+      lanterns: [],
+      shadows: [],
+      runes: []
+    },
+
+    // =========================================================================
+    // LEVEL 10 – The Ultimate Hidden Shrine
+    // =========================================================================
+    {
+      id: 10,
+      name: "The Ultimate Hidden Shrine",
+      objective: "Gather 3 Energy Orbs, ignite the Lantern, cross the stream & awaken the Final Shrine!",
+      hint: "Unite every skill: follow true lights, light the Shadow Lantern, cross lit stones, collect 3 Energy Orbs & activate Runes 1→2→3!",
+      timeLimit: 180,
+      health: 5,
+      darkness: true,
+      visionRadius: 155,
+      theme: {
+        bgTop: "#132927",
+        bgBottom: "#061011",
+        pathColor: "rgba(215, 195, 130, 0.18)",
+        fogColor: "rgba(120, 255, 220, 0.08)",
+        ambientColor: "#ffe48f"
+      },
+      start: { x: 75, y: 515 },
+      shrine: {
+        x: 480,
+        y: 85,
+        radius: 34,
+        requiresCollectibles: 3,
+        requiresRunes: true,
+        isUltimate: true
+      },
+      pathWaypoints: [
+        { x: 75, y: 515 },
+        { x: 235, y: 470 },
+        { x: 235, y: 245 },
+        { x: 480, y: 265 },
+        { x: 735, y: 470 },
+        { x: 750, y: 210 },
+        { x: 480, y: 85 }
+      ],
+      trueLights: [
+        { x: 155, y: 500 },
+        { x: 235, y: 365 },
+        { x: 350, y: 270 },
+        { x: 605, y: 270 },
+        { x: 735, y: 365 },
+        { x: 720, y: 155 },
+        { x: 585, y: 105 }
+      ],
+      falseLights: [
+        { x: 110, y: 170 },
+        { x: 480, y: 485 },
+        { x: 865, y: 470 }
+      ],
+      // Central enchanted stream with safe stones, island & bridge
+      river: {
+        streams: [{ x: 435, y: 205, w: 90, h: 395 }],
+        safeZones: [
+          { type: "bridge", x: 425, y: 235, w: 110, h: 58, label: "Crystal Bridge" },
+          { type: "stone", x: 428, y: 495, r: 34 },
+          { type: "stone", x: 480, y: 495, r: 38 },
+          { type: "stone", x: 532, y: 495, r: 34 }
+        ],
+        movingLights: [
+          { points: [{ x: 425, y: 264 }, { x: 535, y: 264 }], speed: 0.8 },
+          { points: [{ x: 428, y: 495 }, { x: 480, y: 495 }, { x: 532, y: 495 }], speed: 0.65 }
+        ]
+      },
+      // Stone ruins around the sanctuary
+      walls: [
+        { x: 145, y: 135, w: 26, h: 250 },
+        { x: 790, y: 135, w: 26, h: 250 },
+        { x: 325, y: 135, w: 95, h: 24 },
+        { x: 540, y: 135, w: 95, h: 24 }
+      ],
+      collectibles: [
+        { id: 1, name: "Dawn Energy", x: 235, y: 105, r: 16, color: "#ffd86b" },
+        { id: 2, name: "Tide Energy", x: 480, y: 495, r: 16, color: "#6ef7ff" },
+        { id: 3, name: "Spirit Energy", x: 735, y: 105, r: 16, color: "#df9eff" }
+      ],
+      lanterns: [
+        { id: 1, x: 235, y: 460, lightRadius: 230, lit: false },
+        { id: 2, x: 735, y: 460, lightRadius: 230, lit: false },
+        { id: 3, x: 480, y: 225, lightRadius: 250, lit: false }
+      ],
+      runes: [
+        { id: 1, order: 1, symbol: "☀", label: "Sun", x: 235, y: 245, r: 20, color: "#ffd86b", active: false },
+        { id: 2, order: 2, symbol: "☾", label: "Moon", x: 735, y: 245, r: 20, color: "#79f2ff", active: false },
+        { id: 3, order: 3, symbol: "★", label: "Star", x: 480, y: 165, r: 20, color: "#df9eff", active: false }
+      ],
+      thorns: [
+        { x: 315, y: 375, r: 20 }, { x: 645, y: 375, r: 20 }
+      ],
+      mushrooms: [
+        { x: 315, y: 545, r: 19 }, { x: 645, y: 545, r: 19 }
+      ],
+      branches: [
+        { x: 235, y: 315, length: 68, angleBase: 0, swingAmp: 0.95, speed: 1.9 },
+        { x: 735, y: 315, length: 68, angleBase: Math.PI, swingAmp: 0.95, speed: 1.9 }
+      ],
+      shadows: [
+        { x1: 310, y1: 195, x2: 405, y2: 195, speed: 1.25, r: 16 },
+        { x1: 555, y1: 195, x2: 650, y2: 195, speed: 1.25, r: 16 }
+      ],
+      trees: [
+        { x: 65, y: 80, r: 32 }, { x: 895, y: 80, r: 32 },
+        { x: 65, y: 315, r: 30 }, { x: 895, y: 315, r: 30 },
+        { x: 895, y: 525, r: 32 }
+      ],
+      rocks: [
+        { x: 315, y: 80, r: 18 }, { x: 645, y: 80, r: 18 }
+      ],
+      guardian: {
+        x: 480,
+        y: 345,
+        r: 22,
+        passive: true,
+        orbCount: 2,
+        orbRadius: 56,
+        orbSpeed: 1.25
+      },
+      memoryPuzzle: null
+    }
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
