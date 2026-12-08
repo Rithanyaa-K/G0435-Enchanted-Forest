@@ -705,4 +705,105 @@
         for (let i = 0; i < g.orbCount; i++) {
           const ang = globalTime * g.orbSpeed + (i * Math.PI * 2) / g.orbCount;
           const ox = g.x + Math.cos(ang) * g.orbRadius;
+          const oy = g.y + Math.sin(ang) * g.orbRadius;
+          if (dist(player.x, player.y, ox, oy) <= player.r + 11) {
+            damagePlayer("Struck by a Guardian Sentinel orb!");
+            if (gameState !== "playing") return;
+          }
+        }
+      }
+    }
+
+    // Collectibles (Level 5 & 10)
+    for (const c of runtime.collectibles) {
+      if (!c.collected && dist(player.x, player.y, c.x, c.y) <= player.r + c.r + 6) {
+        c.collected = true;
+        runtime.score += 180;
+        window.SoundEngine.playCollect();
+        spawnBurst(c.x, c.y, c.color, 24, 125);
+        spawnRipple(c.x, c.y, c.color, 55);
+        const got = runtime.collectibles.filter((x) => x.collected).length;
+        showToast(`Collected ${c.name}! (${got}/${runtime.collectibles.length})`, false, 2.4);
+      }
+    }
+
+    // Lanterns (Level 7 & 10)
+    for (const l of runtime.lanterns) {
+      if (!l.lit && dist(player.x, player.y, l.x, l.y) <= 38) {
+        l.lit = true;
+        runtime.score += 110;
+        window.SoundEngine.playLantern();
+        spawnBurst(l.x, l.y, "#ffd97d", 22, 110);
+        spawnRipple(l.x, l.y, "#ffd97d", 68);
+        showToast("Magical Lantern ignited! The hidden path is revealed.", false, 2.2);
+      }
+    }
+
+    // Runes Sequence (Level 8 & 10)
+    for (const r of runtime.runes) {
+      if (!r.active && dist(player.x, player.y, r.x, r.y) <= player.r + r.r + 4) {
+        if (r.order === runtime.nextRuneOrder) {
+          r.active = true;
+          runtime.nextRuneOrder += 1;
+          runtime.score += 150;
+          window.SoundEngine.playRune(r.order);
+          spawnBurst(r.x, r.y, r.color, 22, 110);
+          spawnRipple(r.x, r.y, r.color, 56);
+          showToast(`Rune ${r.order} (${r.label}) attuned!`, false, 2.0);
+        } else if (player.invulnTimer <= 0) {
+          player.invulnTimer = 0.95;
+          runtime.score = Math.max(0, runtime.score - 20);
+          window.SoundEngine.playWrongPath();
+          spawnRipple(r.x, r.y, "#ff6b7d", 42);
+          showToast(
+            `Wrong Rune order! Activate Rune ${runtime.nextRuneOrder} next (☀ → ☾ → ★).`,
+            true,
+            2.4
+          );
+        }
+      }
+    }
+
+    // Level 9 Light-Pattern Memory Puzzle
+    if (runtime.memoryState && levelData.memoryPuzzle) {
+      updateMemoryPuzzle(dt);
+      if (gameState !== "playing") return;
+    }
+
+    // Check Shrine Unlock Transition
+    if (!runtime.shrineUnlocked && computeShrineUnlocked()) {
+      runtime.shrineUnlocked = true;
+      window.SoundEngine.playShrineUnlock();
+      spawnBurst(levelData.shrine.x, levelData.shrine.y, "#ffe484", 32, 140);
+      spawnRipple(levelData.shrine.x, levelData.shrine.y, "#78ffd6", 85);
+      showToast("The Shrine seal is broken! Enter the glowing Shrine!", false, 3.5);
+    }
+
+    // Shrine Arrival Check
+    const sh = levelData.shrine;
+    if (dist(player.x, player.y, sh.x, sh.y) <= player.r + sh.radius - 4) {
+      if (runtime.shrineUnlocked) {
+        completeCurrentLevel();
+        return;
+      } else if (player.invulnTimer <= 0) {
+        player.invulnTimer = 1.0;
+        window.SoundEngine.playWrongPath();
+        const missing = [];
+        if (sh.requiresCollectibles) {
+          const got = runtime.collectibles.filter((c) => c.collected).length;
+          if (got < sh.requiresCollectibles) missing.push(`${sh.requiresCollectibles - got} Relics`);
+        }
+        if (sh.requiresRunes && !runtime.runes.every((r) => r.active)) {
+          missing.push("Rune Sequence (☀→☾→★)");
+        }
+        if (sh.requiresMemory && runtime.memoryState.phase !== "solved") {
+          missing.push("Guardian Altar Pattern");
+        }
+        showToast(`Shrine sealed! Still needed: ${missing.join(" & ")}`, true, 2.6);
+      }
+    }
+
+    updateParticles(dt);
+    updateHUD();
+  }
 })();
