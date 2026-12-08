@@ -265,6 +265,83 @@
         { x: 690, y: 385, r: 24 },
         { x: 815, y: 245, r: 24 }
       ],
+      mushrooms: [
+        { x: 225, y: 315, r: 22 },
+        { x: 445, y: 335, r: 22 },
+        { x: 585, y: 525, r: 22 },
+        { x: 695, y: 215, r: 22 }
+      ],
+      branches: [
+        { x: 280, y: 330, length: 78, angleBase: 0, swingAmp: 1.05, speed: 1.9 },
+        { x: 520, y: 400, length: 78, angleBase: Math.PI, swingAmp: 1.0, speed: 2.1 },
+        { x: 750, y: 255, length: 82, angleBase: 0, swingAmp: 1.1, speed: 2.25 }
+      ],
+      collectibles: [],
+      river: null,
+      darkness: false,
+      lanterns: [],
+      shadows: [],
+      runes: [],
+      guardian: null,
+      memoryPuzzle: null
+    },
+
+    // =========================================================================
+    // LEVEL 5 – The Forgotten Forest
+    // =========================================================================
+    {
+      id: 5,
+      name: "The Forgotten Forest",
+      objective: "Collect 3 Ancient Relics marked by pillar clues to unseal the shrine.",
+      hint: "Ancient pillars point toward 3 glowing Forest Relics. Gather all 3 to break the shrine seal!",
+      timeLimit: 115,
+      health: 4,
+      theme: {
+        bgTop: "#15252b",
+        bgBottom: "#081014",
+        pathColor: "rgba(150, 175, 185, 0.18)",
+        fogColor: "rgba(110, 240, 230, 0.06)",
+        ambientColor: "#75f5ff"
+      },
+      start: { x: 95, y: 300 },
+      shrine: { x: 855, y: 300, radius: 32, requiresCollectibles: 3 },
+      pathWaypoints: [
+        { x: 95, y: 300 },
+        { x: 260, y: 300 },
+        { x: 260, y: 120 },
+        { x: 480, y: 300 },
+        { x: 480, y: 500 },
+        { x: 690, y: 120 },
+        { x: 690, y: 300 },
+        { x: 855, y: 300 }
+      ],
+      trueLights: [
+        { x: 185, y: 300 },
+        { x: 260, y: 205 },
+        { x: 370, y: 300 },
+        { x: 480, y: 405 },
+        { x: 590, y: 225 },
+        { x: 690, y: 200 },
+        { x: 765, y: 300 }
+      ],
+      falseLights: [
+        { x: 350, y: 460 },
+        { x: 610, y: 470 }
+      ],
+      collectibles: [
+        { id: 1, name: "Moon Relic", x: 260, y: 105, r: 16, color: "#79f2ff" },
+        { id: 2, name: "Verdant Seed", x: 480, y: 515, r: 16, color: "#88ff9e" },
+        { id: 3, name: "Sun Shard", x: 690, y: 105, r: 16, color: "#ffd86b" }
+      ],
+      pillars: [
+        { x: 215, y: 235, symbol: "☾", clue: "North Pillar: Moon Relic above" },
+        { x: 435, y: 380, symbol: "❀", clue: "South Pillar: Verdant Seed below" },
+        { x: 645, y: 185, symbol: "☀", clue: "East Pillar: Sun Shard north" }
+      ],
+      trees: [
+        { x: 155, y: 120, r: 34 }, { x: 155, y: 475, r: 34 },
+        { x: 365, y: 135, r: 34 }, { x: 365, y: 385, r: 32 },
+        { x: 585, y: 115, r: 34 }, { x: 585, y: 380, r: 34 },
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
