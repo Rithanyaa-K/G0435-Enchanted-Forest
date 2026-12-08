@@ -749,7 +749,7 @@
       river: {
         streams: [{ x: 435, y: 205, w: 90, h: 395 }],
         safeZones: [
-          { type: "bridge", x: 425, y: 235, w: 110, h: 58, label: "Crystal Bridge" },
+          { type: "bridge", x: 425, y: 235, w: 110, h: 58, label: "Heart Bridge" },
           { type: "stone", x: 428, y: 495, r: 34 },
           { type: "stone", x: 480, y: 495, r: 38 },
           { type: "stone", x: 532, y: 495, r: 34 }
