@@ -51,6 +51,35 @@
         <button id="btn-hud-sound" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
         <button id="btn-hud-restart" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
         <button id="btn-hud-pause" class="icon-btn" title="Pause (Esc / P)" aria-label="Pause Game">⏸</button>
+      </div>
+    </header>
+
+    <!-- Main Playable Stage -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="960" height="600"></canvas>
+
+      <!-- Floating In-Game Toast / Clues -->
+      <div id="game-toast" class="game-toast hidden"></div>
+
+      <!-- Main Menu Screen -->
+      <section id="screen-menu" class="overlay-screen active">
+        <div class="menu-panel glass-panel">
+          <div class="game-id-tag">G0435 • FANTASY QUEST</div>
+          <h1 class="game-title">ENCHANTED FOREST</h1>
+          <p class="game-subtitle">Follow the living lights through ancient groves to awaken the hidden shrines.</p>
+
+          <div class="menu-buttons">
+            <button id="btn-play" class="fantasy-btn primary-btn">✦ Play Game</button>
+            <button id="btn-level-select" class="fantasy-btn">❖ Level Selection</button>
+            <button id="btn-instructions" class="fantasy-btn">✧ Instructions</button>
+            <button id="btn-menu-sound" class="fantasy-btn">🔊 Sound: ON</button>
+          </div>
+
+          <div class="menu-footer">
+            <span id="menu-progress-summary">Unlocked: 1 / 10 Levels • Total Best: 0</span>
+          </div>
+        </div>
+    </main>
   </div>
 </body>
 </html>
