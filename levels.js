@@ -593,6 +593,89 @@
         { x: 575, y: 60, w: 30, h: 375 },
         // East corridor divider
         { x: 785, y: 165, w: 30, h: 365 },
+        // Lower bridge wall
+        { x: 575, y: 405, w: 120, h: 28 }
+      ],
+      runes: [
+        { id: 1, order: 1, symbol: "☀", label: "Sun", x: 245, y: 105, r: 22, color: "#ffd86b", active: false },
+        { id: 2, order: 2, symbol: "☾", label: "Moon", x: 495, y: 515, r: 22, color: "#79f2ff", active: false },
+        { id: 3, order: 3, symbol: "★", label: "Star", x: 715, y: 225, r: 22, color: "#d59eff", active: false }
+      ],
+      trees: [
+        { x: 55, y: 60, r: 28 }, { x: 895, y: 535, r: 30 }
+      ],
+      rocks: [
+        { x: 495, y: 235, r: 20 }
+      ],
+      thorns: [
+        { x: 95, y: 345, r: 20 }, { x: 875, y: 345, r: 20 }
+      ],
+      mushrooms: [],
+      branches: [],
+      collectibles: [],
+      river: null,
+      darkness: false,
+      lanterns: [],
+      shadows: [],
+      guardian: null,
+      memoryPuzzle: null
+    },
+
+    // =========================================================================
+    // LEVEL 9 – The Guardian's Forest
+    // =========================================================================
+    {
+      id: 9,
+      name: "The Guardian's Forest",
+      objective: "Memorize the Guardian's 4-color light pattern and activate the altars in order.",
+      hint: "Watch the Ancient Guardian flash the 4 altars, then step onto them in the exact same order! Max 3 mistakes.",
+      timeLimit: 135,
+      health: 3, // Serves as max 3 mistakes!
+      isMistakeHealth: true,
+      theme: {
+        bgTop: "#1c152e",
+        bgBottom: "#0a0714",
+        pathColor: "rgba(180, 145, 255, 0.16)",
+        fogColor: "rgba(195, 130, 255, 0.08)",
+        ambientColor: "#df9eff"
+      },
+      start: { x: 95, y: 300 },
+      shrine: { x: 865, y: 300, radius: 32, requiresMemory: true },
+      pathWaypoints: [
+        { x: 95, y: 300 },
+        { x: 305, y: 150 },
+        { x: 645, y: 150 },
+        { x: 645, y: 450 },
+        { x: 305, y: 450 },
+        { x: 865, y: 300 }
+      ],
+      trueLights: [
+        { x: 195, y: 255 },
+        { x: 480, y: 140 },
+        { x: 745, y: 300 }
+      ],
+      falseLights: [],
+      guardian: {
+        x: 475,
+        y: 300,
+        r: 36,
+        pulseInterval: 4.5,
+        orbCount: 3,
+        orbRadius: 115,
+        orbSpeed: 1.05
+      },
+      memoryPuzzle: {
+        sequence: [0, 2, 1, 3], // Emerald -> Amethyst -> Sapphire -> Gold
+        altars: [
+          { id: 0, name: "Emerald", symbol: "❖", x: 295, y: 145, r: 24, color: "#5cff9d" },
+          { id: 1, name: "Sapphire", symbol: "◈", x: 655, y: 145, r: 24, color: "#68d8ff" },
+          { id: 2, name: "Amethyst", symbol: "✦", x: 655, y: 455, r: 24, color: "#cf8cff" },
+          { id: 3, name: "Gold", symbol: "☀", x: 295, y: 455, r: 24, color: "#ffd86b" }
+        ]
+      },
+      trees: [
+        { x: 95, y: 105, r: 36 }, { x: 95, y: 495, r: 36 },
+        { x: 475, y: 65, r: 30 }, { x: 475, y: 535, r: 30 },
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
