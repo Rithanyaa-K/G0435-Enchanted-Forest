@@ -106,4 +106,54 @@
 
   function generateDecorFlowers() {
     const items = [];
+    for (let i = 0; i < 42; i++) {
+      items.push({
+        x: 35 + ((i * 197) % (CANVAS_W - 70)),
+        y: 35 + ((i * 131) % (CANVAS_H - 70)),
+        color: i % 3 === 0 ? "#7bf7ff" : i % 3 === 1 ? "#ffd875" : "#d79eff",
+        size: 2.5 + (i % 3),
+        phase: i * 0.7
+      });
+    }
+    return items;
+  }
+
+  // =========================================================================
+  // UI / SCREEN MANAGEMENT
+  // =========================================================================
+  function showScreen(name) {
+    Object.entries(screens).forEach(([key, el]) => {
+      el.classList.toggle("hidden", key !== name);
+    });
+  }
+
+  function hideAllScreens() {
+    Object.values(screens).forEach((el) => el.classList.add("hidden"));
+  }
+
+  function withTransition(callback) {
+    curtain.classList.add("active");
+    setTimeout(() => {
+      callback();
+      setTimeout(() => curtain.classList.remove("active"), 80);
+    }, 220);
+  }
+
+  function showToast(msg, isWarn = false, duration = 2.6) {
+    gameToast.textContent = msg;
+    gameToast.classList.remove("hidden");
+    gameToast.classList.toggle("warn", isWarn);
+    toastTimer = duration;
+  }
+
+  function updateSoundButtons() {
+    const on = window.SoundEngine.enabled;
+    document.getElementById("btn-menu-sound").textContent = on ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    document.getElementById("btn-hud-sound").textContent = on ? "🔊" : "🔇";
+  }
+
+  function updateMenuSummary() {
+    const totalBest = Object.values(saveData.bestScores).reduce((a, b) => a + b, 0);
+    document.getElementById("menu-progress-summary").textContent =
+      `Unlocked: ${saveData.unlockedLevel} / 10 Levels • Total Best: ${totalBest}`;
 })();
