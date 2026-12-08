@@ -1823,4 +1823,309 @@
     ctx.beginPath();
     ctx.arc(px, py, 34, 0, Math.PI * 2);
     ctx.fill();
+
+    // Shadow
+    ctx.fillStyle = "rgba(0,0,0,0.38)";
+    ctx.beginPath();
+    ctx.ellipse(player.x, player.y + 13, 11, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Forest cloak body
+    ctx.fillStyle = "#268a68";
+    ctx.beginPath();
+    ctx.moveTo(px, py - 14);
+    ctx.lineTo(px + 12, py + 11);
+    ctx.lineTo(px - 12, py + 11);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#8bffdc";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Hood & face
+    ctx.fillStyle = "#1c6b50";
+    ctx.beginPath();
+    ctx.arc(px, py - 7, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Facing eyes
+    ctx.fillStyle = "#fff6cf";
+    ctx.beginPath();
+    ctx.arc(px + player.dirX * 4 - 2, py - 7 + player.dirY * 2, 1.8, 0, Math.PI * 2);
+    ctx.arc(px + player.dirX * 4 + 2, py - 7 + player.dirY * 2, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Glowing Staff Tip held in front direction
+    const sx = px + player.dirX * 13;
+    const sy = py + player.dirY * 10;
+    ctx.fillStyle = "#ffe588";
+    ctx.beginPath();
+    ctx.arc(sx, sy, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawDarknessMask() {
+    darkCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    darkCtx.fillStyle = "rgba(4, 6, 15, 0.93)";
+    darkCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    darkCtx.globalCompositeOperation = "destination-out";
+
+    // Player vision cone
+    const vr = levelData.visionRadius || 120;
+    const pg = darkCtx.createRadialGradient(player.x, player.y, vr * 0.25, player.x, player.y, vr);
+    pg.addColorStop(0, "rgba(0,0,0,1)");
+    pg.addColorStop(1, "rgba(0,0,0,0)");
+    darkCtx.fillStyle = pg;
+    darkCtx.beginPath();
+    darkCtx.arc(player.x, player.y, vr, 0, Math.PI * 2);
+    darkCtx.fill();
+
+    // Lit Lanterns & faint unlit lantern glimmers
+    for (const l of runtime.lanterns) {
+      const r = l.lit ? l.lightRadius : 46;
+      const lg = darkCtx.createRadialGradient(l.x, l.y, r * 0.18, l.x, l.y, r);
+      lg.addColorStop(0, l.lit ? "rgba(0,0,0,1)" : "rgba(0,0,0,0.45)");
+      lg.addColorStop(1, "rgba(0,0,0,0)");
+      darkCtx.fillStyle = lg;
+      darkCtx.beginPath();
+      darkCtx.arc(l.x, l.y, r, 0, Math.PI * 2);
+      darkCtx.fill();
+    }
+
+    // Lit True Lights softly glow through darkness
+    for (const tl of runtime.trueLights) {
+      if (!tl.lit) continue;
+      const tg = darkCtx.createRadialGradient(tl.x, tl.y, 12, tl.x, tl.y, 75);
+      tg.addColorStop(0, "rgba(0,0,0,0.75)");
+      tg.addColorStop(1, "rgba(0,0,0,0)");
+      darkCtx.fillStyle = tg;
+      darkCtx.beginPath();
+      darkCtx.arc(tl.x, tl.y, 75, 0, Math.PI * 2);
+      darkCtx.fill();
+    }
+
+    darkCtx.globalCompositeOperation = "source-over";
+    ctx.drawImage(darkCanvas, 0, 0);
+  }
+
+  function drawEffects() {
+    for (const rp of runtime.ripples) {
+      ctx.save();
+      ctx.strokeStyle = rp.color;
+      ctx.globalAlpha = rp.alpha;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (const p of runtime.particles) {
+      ctx.save();
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawFireflies() {
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (const f of fireflies) {
+      const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(globalTime * 3 + f.phase));
+      ctx.fillStyle = f.hue;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawFinaleAurora() {
+    const sh = levelData.shrine;
+    const progress = 1 - finaleTimer / 2.6;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const beamW = 30 + progress * 150;
+    const grad = ctx.createLinearGradient(sh.x - beamW, 0, sh.x + beamW, 0);
+    grad.addColorStop(0, "rgba(110, 247, 216, 0)");
+    grad.addColorStop(0.5, "rgba(255, 232, 130, 0.72)");
+    grad.addColorStop(1, "rgba(110, 247, 216, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(sh.x - beamW, 0, beamW * 2, CANVAS_H);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // EVENT LISTENERS & LOOP
+  // =========================================================================
+  window.addEventListener("keydown", (e) => {
+    keys[e.code] = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+      e.preventDefault();
+    }
+
+    if (e.code === "KeyM") {
+      window.SoundEngine.toggle();
+      saveData.soundEnabled = window.SoundEngine.enabled;
+      persistSave();
+      updateSoundButtons();
+    }
+
+    if (e.code === "KeyR" && (gameState === "playing" || gameState === "paused")) {
+      withTransition(() => startLevel(currentLevelIdx));
+    }
+
+    if (e.code === "Escape" || e.code === "KeyP") {
+      if (gameState === "playing") {
+        pauseGame();
+      } else if (gameState === "paused") {
+        resumeGame();
+      }
+    }
+  });
+
+  window.addEventListener("keyup", (e) => {
+    keys[e.code] = false;
+  });
+
+  function pauseGame() {
+    if (gameState !== "playing") return;
+    gameState = "paused";
+    document.getElementById("pause-level-info").textContent =
+      `Level ${levelData.id} – ${levelData.name}`;
+    showScreen("pause");
+  }
+
+  function resumeGame() {
+    if (gameState !== "paused") return;
+    gameState = "playing";
+    hideAllScreens();
+  }
+
+  function goToMenu() {
+    gameState = "menu";
+    hud.classList.add("hidden");
+    gameToast.classList.add("hidden");
+    updateMenuSummary();
+    showScreen("menu");
+  }
+
+  // Button Bindings
+  document.getElementById("btn-play").addEventListener("click", () => {
+    window.SoundEngine.init();
+    window.SoundEngine.startMusic();
+    const targetIdx = Math.min(9, Math.max(0, saveData.unlockedLevel - 1));
+    withTransition(() => startLevel(targetIdx));
+  });
+
+  document.getElementById("btn-level-select").addEventListener("click", () => {
+    window.SoundEngine.init();
+    window.SoundEngine.startMusic();
+    renderLevelGrid();
+    gameState = "levels";
+    showScreen("levels");
+  });
+
+  document.getElementById("btn-instructions").addEventListener("click", () => {
+    window.SoundEngine.init();
+    gameState = "instructions";
+    showScreen("instructions");
+  });
+
+  document.getElementById("btn-levels-back").addEventListener("click", goToMenu);
+  document.getElementById("btn-instructions-back").addEventListener("click", goToMenu);
+
+  const toggleAudioHandler = () => {
+    window.SoundEngine.toggle();
+    saveData.soundEnabled = window.SoundEngine.enabled;
+    persistSave();
+    updateSoundButtons();
+  };
+  document.getElementById("btn-menu-sound").addEventListener("click", toggleAudioHandler);
+  document.getElementById("btn-hud-sound").addEventListener("click", toggleAudioHandler);
+
+  document.getElementById("btn-hud-pause").addEventListener("click", pauseGame);
+  document.getElementById("btn-hud-restart").addEventListener("click", () => {
+    withTransition(() => startLevel(currentLevelIdx));
+  });
+
+  document.getElementById("btn-resume").addEventListener("click", resumeGame);
+  document.getElementById("btn-pause-restart").addEventListener("click", () => {
+    withTransition(() => startLevel(currentLevelIdx));
+  });
+  document.getElementById("btn-pause-levels").addEventListener("click", () => {
+    hud.classList.add("hidden");
+    renderLevelGrid();
+    gameState = "levels";
+    showScreen("levels");
+  });
+  document.getElementById("btn-pause-menu").addEventListener("click", () => {
+    withTransition(goToMenu);
+  });
+
+  document.getElementById("btn-next-level").addEventListener("click", () => {
+    const nextIdx = Math.min(9, currentLevelIdx + 1);
+    withTransition(() => startLevel(nextIdx));
+  });
+  document.getElementById("btn-win-replay").addEventListener("click", () => {
+    withTransition(() => startLevel(currentLevelIdx));
+  });
+  document.getElementById("btn-win-levels").addEventListener("click", () => {
+    renderLevelGrid();
+    gameState = "levels";
+    showScreen("levels");
+  });
+
+  document.getElementById("btn-retry").addEventListener("click", () => {
+    withTransition(() => startLevel(currentLevelIdx));
+  });
+  document.getElementById("btn-lose-levels").addEventListener("click", () => {
+    renderLevelGrid();
+    gameState = "levels";
+    showScreen("levels");
+  });
+  document.getElementById("btn-lose-menu").addEventListener("click", () => {
+    withTransition(goToMenu);
+  });
+
+  document.getElementById("btn-vic-replay").addEventListener("click", () => {
+    withTransition(() => startLevel(9));
+  });
+  document.getElementById("btn-vic-levels").addEventListener("click", () => {
+    renderLevelGrid();
+    gameState = "levels";
+    showScreen("levels");
+  });
+  document.getElementById("btn-vic-menu").addEventListener("click", () => {
+    withTransition(goToMenu);
+  });
+
+  // Expose minimal debug/test hook for automated verification without breaking gameplay
+  window.__ENCHANTED_GAME__ = {
+    getState: () => ({ gameState, currentLevelIdx, player, runtime, saveData }),
+    jumpToLevel: (num) => startLevel(Math.max(0, Math.min(9, num - 1)))
+  };
+
+  function mainLoop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+    lastTime = timestamp;
+
+    update(dt);
+    render();
+    requestAnimationFrame(mainLoop);
+  }
+
+  // Boot
+  window.SoundEngine.setEnabled(saveData.soundEnabled);
+  updateSoundButtons();
+  updateMenuSummary();
+  showScreen("menu");
+  requestAnimationFrame(mainLoop);
 })();
