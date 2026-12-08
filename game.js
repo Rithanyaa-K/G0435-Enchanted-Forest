@@ -595,4 +595,70 @@
       player.y = res.y;
     }
     if (levelData.pillars) {
+      for (const p of levelData.pillars) {
+        const res = resolveCircleObstacle(player.x, player.y, player.r, p.x, p.y, 16);
+        player.x = res.x;
+        player.y = res.y;
+      }
+    }
+    if (levelData.guardian && !levelData.guardian.passive) {
+      const g = levelData.guardian;
+      const res = resolveCircleObstacle(player.x, player.y, player.r, g.x, g.y, g.r);
+      player.x = res.x;
+      player.y = res.y;
+    }
+
+    // River water check (Level 6 & 10)
+    if (levelData.river) {
+      if (isPointInRiverWater(player.x, player.y, levelData.river)) {
+        // Fell into deep water -> splash, hurt, restore to lastSafePos
+        spawnBurst(player.x, player.y, "#68e6ff", 18, 110);
+        player.x = player.lastSafeX;
+        player.y = player.lastSafeY;
+        damagePlayer("Fell into the enchanted river! Stay on bridges & lit stones.");
+        if (gameState !== "playing") return;
+      } else {
+        // Record safe ground position slightly inset
+        player.lastSafeX = player.x;
+        player.lastSafeY = player.y;
+      }
+    }
+
+    // True Lights interaction
+    for (const tl of runtime.trueLights) {
+      if (!tl.lit && dist(player.x, player.y, tl.x, tl.y) <= 34) {
+        tl.lit = true;
+        runtime.score += 60;
+        const litCount = runtime.trueLights.filter((x) => x.lit).length;
+        window.SoundEngine.playLightStep(litCount);
+        spawnBurst(tl.x, tl.y, "#ffe484", 16, 85);
+        spawnRipple(tl.x, tl.y, "#74ffd6", 44);
+      }
+    }
+
+    // False Lights interaction
+    for (const fl of runtime.falseLights) {
+      if (fl.cooldown > 0) fl.cooldown -= dt;
+      if (fl.cooldown <= 0 && dist(player.x, player.y, fl.x, fl.y) <= 30) {
+        fl.cooldown = 3.0;
+        runtime.mistakes += 1;
+        runtime.score = Math.max(0, runtime.score - 25);
+        window.SoundEngine.playWrongPath();
+        spawnBurst(fl.x, fl.y, "#ff5e7e", 14, 70);
+        spawnRipple(fl.x, fl.y, "#ff5e7e", 40);
+        showToast("False light! Follow the steady golden-cyan pulse instead.", true, 2.5);
+      }
+    }
+
+    // Hazards: Thorns
+    for (const th of levelData.thorns) {
+      if (dist(player.x, player.y, th.x, th.y) <= player.r + th.r * 0.72) {
+        const dx = player.x - th.x;
+        const dy = player.y - th.y;
+        const d = Math.max(1, Math.hypot(dx, dy));
+        damagePlayer("Ouch! Pricked by enchanted thorns!", (dx / d) * 26, (dy / d) * 26);
+        if (gameState !== "playing") return;
+      }
+    }
+
 })();
