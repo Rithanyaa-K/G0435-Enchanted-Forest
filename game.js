@@ -569,4 +569,30 @@
           r: 1.8,
           life: 0.4,
           maxLife: 0.4,
+          color: "#8bffdc"
+        });
+      }
+    }
+
+    // World bounds
+    player.x = Math.max(22, Math.min(CANVAS_W - 22, player.x));
+    player.y = Math.max(22, Math.min(CANVAS_H - 22, player.y));
+
+    // Solid obstacle collisions
+    for (const t of levelData.trees) {
+      const res = resolveCircleObstacle(player.x, player.y, player.r, t.x, t.y, t.r * 0.62);
+      player.x = res.x;
+      player.y = res.y;
+    }
+    for (const r of levelData.rocks) {
+      const res = resolveCircleObstacle(player.x, player.y, player.r, r.x, r.y, r.r * 0.85);
+      player.x = res.x;
+      player.y = res.y;
+    }
+    for (const w of levelData.walls) {
+      const res = resolveCircleRect(player.x, player.y, player.r, w);
+      player.x = res.x;
+      player.y = res.y;
+    }
+    if (levelData.pillars) {
 })();
