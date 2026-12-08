@@ -864,4 +864,30 @@
             ms.solvedAltars.add(alt.id);
             ms.inputIdx += 1;
             runtime.score += 140;
+            window.SoundEngine.playRune(ms.inputIdx);
+            spawnBurst(alt.x, alt.y, alt.color, 20, 105);
+            spawnRipple(alt.x, alt.y, alt.color, 52);
+
+            if (ms.inputIdx >= mp.sequence.length) {
+              ms.phase = "solved";
+              showToast("Guardian satisfied! The Shrine is now unlocked!", false, 3.0);
+            } else {
+              showToast(`Correct (${ms.inputIdx}/${mp.sequence.length})!`, false, 1.5);
+            }
+          } else if (player.invulnTimer <= 0) {
+            ms.solvedAltars.clear();
+            ms.inputIdx = 0;
+            ms.phase = "wait";
+            ms.timer = 1.2;
+            damagePlayer("Wrong altar! Watch the Guardian replay the sequence.");
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  function updateParticles(dt) {
+    for (let i = runtime.particles.length - 1; i >= 0; i--) {
+      const p = runtime.particles[i];
 })();
