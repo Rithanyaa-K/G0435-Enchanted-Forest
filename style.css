@@ -1,0 +1,34 @@
+:root {
+  --bg-deep: #06120e;
+  --bg-panel: rgba(9, 24, 19, 0.84);
+  --border-glow: rgba(114, 242, 192, 0.35);
+  --gold: #f5d16c;
+  --cyan: #6ef7d8;
+  --purple: #b88bff;
+  --danger: #ff6b7d;
+  --text-main: #eefbf5;
+  --text-muted: #9bc4b5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #0c261d 0%, #040b08 100%);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+}
+
+#game-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
