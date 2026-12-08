@@ -323,4 +323,29 @@
     if (runtime.collectibles.length > 0) {
       hudCollectWrap.classList.remove("hidden");
       hudCollectLabel.textContent = "RELICS";
+      const got = runtime.collectibles.filter((c) => c.collected).length;
+      hudCollect.textContent = `${got} / ${runtime.collectibles.length}`;
+    } else if (runtime.runes.length > 0) {
+      hudCollectWrap.classList.remove("hidden");
+      hudCollectLabel.textContent = "RUNES";
+      const got = runtime.runes.filter((r) => r.active).length;
+      hudCollect.textContent = `${got} / ${runtime.runes.length}`;
+    } else if (runtime.lanterns.length > 0) {
+      hudCollectWrap.classList.remove("hidden");
+      hudCollectLabel.textContent = "LANTERNS";
+      const got = runtime.lanterns.filter((l) => l.lit).length;
+      hudCollect.textContent = `${got} / ${runtime.lanterns.length}`;
+    } else if (runtime.memoryState) {
+      hudCollectWrap.classList.remove("hidden");
+      hudCollectLabel.textContent = "ALTARS";
+      hudCollect.textContent = `${runtime.memoryState.inputIdx} / ${levelData.memoryPuzzle.sequence.length}`;
+    } else {
+      hudCollectWrap.classList.add("hidden");
+    }
+
+    // Progress bar (true lights attuned + shrine distance)
+    const totalLights = Math.max(1, runtime.trueLights.length);
+    const litCount = runtime.trueLights.filter((l) => l.lit).length;
+    const pct = Math.min(100, Math.round((litCount / totalLights) * 100));
+    hudProgressFill.style.width = `${pct}%`;
 })();
