@@ -502,6 +502,97 @@
       lanterns: [
         { id: 1, x: 250, y: 465, lightRadius: 185, lit: false },
         { id: 2, x: 265, y: 225, lightRadius: 185, lit: false },
+        { id: 3, x: 505, y: 445, lightRadius: 190, lit: false },
+        { id: 4, x: 745, y: 200, lightRadius: 205, lit: false }
+      ],
+      shadows: [
+        { x1: 185, y1: 315, x2: 335, y2: 315, speed: 1.4, r: 18 },
+        { x1: 425, y1: 175, x2: 575, y2: 330, speed: 1.35, r: 18 },
+        { x1: 650, y1: 330, x2: 830, y2: 330, speed: 1.6, r: 18 }
+      ],
+      trees: [
+        { x: 135, y: 375, r: 34 }, { x: 140, y: 115, r: 34 },
+        { x: 375, y: 385, r: 36 }, { x: 385, y: 105, r: 32 },
+        { x: 625, y: 255, r: 36 }, { x: 870, y: 480, r: 38 },
+        { x: 485, y: 545, r: 32 }
+      ],
+      rocks: [
+        { x: 355, y: 510, r: 22 }, { x: 605, y: 540, r: 20 }, { x: 870, y: 265, r: 22 }
+      ],
+      walls: [],
+      thorns: [
+        { x: 405, y: 465, r: 20 }, { x: 645, y: 185, r: 22 }
+      ],
+      mushrooms: [],
+      branches: [],
+      collectibles: [],
+      river: null,
+      runes: [],
+      guardian: null,
+      memoryPuzzle: null
+    },
+
+    // =========================================================================
+    // LEVEL 8 – The Ancient Maze
+    // =========================================================================
+    {
+      id: 8,
+      name: "The Ancient Maze",
+      objective: "Solve the Sun-Moon-Star rune sequence inside the ancient stone maze.",
+      hint: "Follow true lights through the stone maze and touch Runes in order: 1: Sun (☀) → 2: Moon (☾) → 3: Star (★)!",
+      timeLimit: 135,
+      health: 4,
+      theme: {
+        bgTop: "#1a2026",
+        bgBottom: "#0a0e12",
+        pathColor: "rgba(165, 175, 185, 0.16)",
+        fogColor: "rgba(120, 230, 200, 0.05)",
+        ambientColor: "#9efce0"
+      },
+      start: { x: 75, y: 520 },
+      shrine: { x: 875, y: 85, radius: 28, requiresRunes: true },
+      pathWaypoints: [
+        { x: 75, y: 520 },
+        { x: 245, y: 520 },
+        { x: 245, y: 295 },
+        { x: 480, y: 295 },
+        { x: 480, y: 515 },
+        { x: 715, y: 515 },
+        { x: 715, y: 220 },
+        { x: 875, y: 85 }
+      ],
+      trueLights: [
+        { x: 165, y: 520 },
+        { x: 245, y: 405 },
+        { x: 245, y: 185 },
+        { x: 375, y: 295 },
+        { x: 480, y: 410 },
+        { x: 605, y: 515 },
+        { x: 715, y: 365 },
+        { x: 745, y: 120 }
+      ],
+      falseLights: [
+        { x: 105, y: 145 },
+        { x: 520, y: 105 },
+        { x: 865, y: 465 }
+      ],
+      // Clean stone wall corridors with generous 85px+ walkways
+      walls: [
+        // Left vertical divider
+        { x: 155, y: 60, w: 30, h: 375 },
+        // Top-left pocket horizontal
+        { x: 55, y: 240, w: 100, h: 28 },
+        // Mid-left vertical split with center doorway at y=255..345
+        { x: 315, y: 155, w: 30, h: 95 },
+        { x: 315, y: 345, w: 30, h: 175 },
+        // Top center barrier
+        { x: 315, y: 155, w: 285, h: 28 },
+        // Center divider
+        { x: 410, y: 355, w: 30, h: 175 },
+        // Mid-right vertical
+        { x: 575, y: 60, w: 30, h: 375 },
+        // East corridor divider
+        { x: 785, y: 165, w: 30, h: 365 },
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
