@@ -1710,4 +1710,117 @@
         const og = ctx.createRadialGradient(ox, oy, 2, ox, oy, 16);
         og.addColorStop(0, "#ffd2ff");
         og.addColorStop(0.5, "rgba(255, 95, 155, 0.6)");
+        og.addColorStop(1, "rgba(255, 95, 155, 0)");
+        ctx.fillStyle = og;
+        ctx.beginPath();
+        ctx.arc(ox, oy, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fff0f8";
+        ctx.beginPath();
+        ctx.arc(ox, oy, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawShadowWraith(x, y, r) {
+    const g = ctx.createRadialGradient(x, y, 3, x, y, r * 1.7);
+    g.addColorStop(0, "rgba(20, 10, 35, 0.98)");
+    g.addColorStop(0.6, "rgba(135, 65, 225, 0.55)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 1.7, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#160a26";
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.78, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Piercing crimson eyes
+    ctx.fillStyle = "#ff5e8a";
+    ctx.beginPath();
+    ctx.arc(x - 5, y - 2, 2.5, 0, Math.PI * 2);
+    ctx.arc(x + 5, y - 2, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawShrine(x, y, r, unlocked, isUltimate) {
+    const pulse = 1 + 0.1 * Math.sin(globalTime * 3);
+
+    // Radiant aura
+    const auraRad = unlocked ? r * 2.5 * pulse : r * 1.6;
+    const aura = ctx.createRadialGradient(x, y, 5, x, y, auraRad);
+    if (unlocked) {
+      aura.addColorStop(0, isUltimate ? "rgba(255, 232, 128, 0.9)" : "rgba(128, 255, 217, 0.8)");
+      aura.addColorStop(0.5, "rgba(110, 247, 255, 0.35)");
+      aura.addColorStop(1, "rgba(110, 247, 255, 0)");
+    } else {
+      aura.addColorStop(0, "rgba(255, 110, 140, 0.35)");
+      aura.addColorStop(1, "rgba(255, 110, 140, 0)");
+    }
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(x, y, auraRad, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Stone pedestal steps
+    ctx.fillStyle = "#4d6166";
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = unlocked ? "#ffe484" : "#92a8ad";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Rotating rune ring
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(globalTime * (unlocked ? 1.1 : 0.35));
+    ctx.strokeStyle = unlocked ? "#7dffdb" : "#ff859e";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 7]);
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Glowing Shrine Crystal Core
+    ctx.fillStyle = unlocked ? "#fff4b8" : "#ff7e9c";
+    ctx.beginPath();
+    ctx.moveTo(x, y - 14);
+    ctx.lineTo(x + 10, y);
+    ctx.lineTo(x, y + 14);
+    ctx.lineTo(x - 10, y);
+    ctx.closePath();
+    ctx.fill();
+
+    if (!unlocked) {
+      // Seal barrier ring
+      ctx.strokeStyle = "rgba(255, 115, 145, 0.85)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(x, y, r + 6, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  function drawPlayer() {
+    if (player.invulnTimer > 0 && Math.floor(globalTime * 16) % 2 === 0) {
+      return; // Invulnerability blink
+    }
+    const bob = player.moving ? Math.sin(player.walkPhase) * 2.2 : Math.sin(globalTime * 2.5) * 1;
+    const px = player.x;
+    const py = player.y + bob;
+
+    // Soft player lantern aura
+    const aura = ctx.createRadialGradient(px, py, 4, px, py, 34);
+    aura.addColorStop(0, "rgba(140, 255, 220, 0.35)");
+    aura.addColorStop(1, "rgba(140, 255, 220, 0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(px, py, 34, 0, Math.PI * 2);
+    ctx.fill();
 })();
