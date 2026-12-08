@@ -119,6 +119,74 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="screen-pause" class="overlay-screen hidden">
+        <div class="modal-panel glass-panel compact-panel">
+          <h2>Journey Paused</h2>
+          <p id="pause-level-info" class="modal-sub">Level 1 – The First Magical Light</p>
+          <div class="menu-buttons">
+            <button id="btn-resume" class="fantasy-btn primary-btn">▶ Resume</button>
+            <button id="btn-pause-restart" class="fantasy-btn">↻ Restart Level</button>
+            <button id="btn-pause-levels" class="fantasy-btn">❖ Level Selection</button>
+            <button id="btn-pause-menu" class="fantasy-btn">⌂ Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level Completed Overlay -->
+      <section id="screen-win" class="overlay-screen hidden">
+        <div class="modal-panel glass-panel compact-panel">
+          <div class="win-badge">✦ SHRINE AWAKENED ✦</div>
+          <h2 id="win-title">Level Complete!</h2>
+          <div id="win-stars" class="stars-display">★★★</div>
+          <div class="results-grid">
+            <div class="result-item"><span>Score</span><strong id="win-score">0</strong></div>
+            <div class="result-item"><span>Time Used</span><strong id="win-time">00:00</strong></div>
+            <div class="result-item"><span>Collected</span><strong id="win-collected">-</strong></div>
+            <div class="result-item"><span>Best Score</span><strong id="win-best">0</strong></div>
+          </div>
+          <div class="menu-buttons">
+            <button id="btn-next-level" class="fantasy-btn primary-btn">Next Level →</button>
+            <button id="btn-win-replay" class="fantasy-btn">↻ Replay</button>
+            <button id="btn-win-levels" class="fantasy-btn">❖ Level Select</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="screen-lose" class="overlay-screen hidden">
+        <div class="modal-panel glass-panel compact-panel">
+          <div class="lose-badge">✖ LOST IN THE MIST ✖</div>
+          <h2>Journey Ended</h2>
+          <p id="lose-reason" class="modal-sub">The forest magic faded before you reached the shrine.</p>
+          <div class="menu-buttons">
+            <button id="btn-retry" class="fantasy-btn primary-btn">↻ Retry Level</button>
+            <button id="btn-lose-levels" class="fantasy-btn">❖ Level Selection</button>
+            <button id="btn-lose-menu" class="fantasy-btn">⌂ Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Victory Overlay (After Level 10) -->
+      <section id="screen-victory" class="overlay-screen hidden">
+        <div class="modal-panel glass-panel compact-panel victory-panel">
+          <div class="win-badge">✦ MASTER OF THE ENCHANTED FOREST ✦</div>
+          <h2>The Ultimate Shrine Awakens!</h2>
+          <p class="modal-sub">You followed every true light, mastered the ancient runes, and restored harmony to the Enchanted Forest.</p>
+          <div class="results-grid">
+            <div class="result-item"><span>Level 10 Score</span><strong id="vic-score">0</strong></div>
+            <div class="result-item"><span>Total Forest Score</span><strong id="vic-total">0</strong></div>
+            <div class="result-item"><span>Total Stars</span><strong id="vic-stars">0 / 30</strong></div>
+            <div class="result-item"><span>Time Used</span><strong id="vic-time">00:00</strong></div>
+          </div>
+          <div class="menu-buttons">
+            <button id="btn-vic-replay" class="fantasy-btn primary-btn">↻ Replay Level 10</button>
+            <button id="btn-vic-levels" class="fantasy-btn">❖ Level Selection</button>
+            <button id="btn-vic-menu" class="fantasy-btn">⌂ Main Menu</button>
+          </div>
+        </div>
     </main>
   </div>
 </body>
