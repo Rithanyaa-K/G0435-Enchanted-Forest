@@ -9,7 +9,48 @@
 </head>
 <body>
   <div id="game-shell">
-<body>
-  <div id="game-shell"></div>
+    <!-- Top In-Game HUD -->
+    <header id="hud" class="hud hidden" aria-label="Game HUD">
+      <div class="hud-left">
+        <div class="hud-badge level-badge">
+          <span class="hud-label">LEVEL</span>
+          <span id="hud-level" class="hud-value">1 / 10</span>
+        </div>
+        <div class="hud-title-wrap">
+          <div id="hud-level-name" class="hud-level-name">The First Magical Light</div>
+          <div id="hud-objective" class="hud-objective">Follow the glowing lights to the shrine</div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-stat">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">TIME</span>
+          <span id="hud-timer" class="hud-value">01:30</span>
+        </div>
+        <div class="hud-stat" id="hud-health-wrap">
+          <span class="hud-label" id="hud-health-label">HEALTH</span>
+          <span id="hud-health" class="hud-hearts"></span>
+        </div>
+        <div class="hud-stat hidden" id="hud-collect-wrap">
+          <span class="hud-label" id="hud-collect-label">RELICS</span>
+          <span id="hud-collect" class="hud-value">0 / 3</span>
+        </div>
+        <div class="hud-stat progress-stat">
+          <span class="hud-label">TRAIL</span>
+          <div class="progress-bar-outer">
+            <div id="hud-progress-fill" class="progress-bar-inner" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-hud-sound" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+        <button id="btn-hud-restart" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+        <button id="btn-hud-pause" class="icon-btn" title="Pause (Esc / P)" aria-label="Pause Game">⏸</button>
+  </div>
 </body>
 </html>
