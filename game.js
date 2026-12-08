@@ -1293,4 +1293,128 @@
 
       // Animated water current lines
       ctx.strokeStyle = "rgba(130, 245, 255, 0.32)";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 6; i++) {
+        const lx = st.x + 16 + ((i * 21) % (st.w - 28));
+        const offset = (globalTime * 55 + i * 95) % (st.h + 60) - 30;
+        ctx.beginPath();
+        ctx.moveTo(lx, offset);
+        ctx.quadraticCurveTo(lx + 6, offset + 18, lx, offset + 36);
+        ctx.stroke();
+      }
+
+      // Riverbanks
+      ctx.fillStyle = "rgba(175, 245, 220, 0.25)";
+      ctx.fillRect(st.x, st.y, 4, st.h);
+      ctx.fillRect(st.x + st.w - 4, st.y, 4, st.h);
+    }
+
+    // Safe Bridges & Stepping Stones
+    for (const z of river.safeZones) {
+      if (z.type === "bridge") {
+        ctx.fillStyle = "#5c3c24";
+        ctx.beginPath();
+        ctx.roundRect(z.x, z.y, z.w, z.h, 6);
+        ctx.fill();
+        ctx.strokeStyle = "#9d7048";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Wooden planks
+        ctx.strokeStyle = "#3a2414";
+        for (let px = z.x + 14; px < z.x + z.w - 6; px += 16) {
+          ctx.beginPath();
+          ctx.moveTo(px, z.y + 3);
+          ctx.lineTo(px, z.y + z.h - 3);
+          ctx.stroke();
+        }
+      } else if (z.type === "stone") {
+        const glow = 0.65 + 0.35 * Math.sin(globalTime * 2.5 + z.x);
+        ctx.fillStyle = "rgba(110, 247, 255, 0.2)";
+        ctx.beginPath();
+        ctx.arc(z.x, z.y, z.r + 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        const sg = ctx.createRadialGradient(z.x - 6, z.y - 6, 4, z.x, z.y, z.r);
+        sg.addColorStop(0, "#9ab3b5");
+        sg.addColorStop(1, "#4e6366");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(z.x, z.y, z.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(125, 250, 255, ${glow})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    // Moving guide lights over the river
+    if (river.movingLights) {
+      for (const ml of river.movingLights) {
+        const pts = ml.points;
+        const segCount = pts.length - 1;
+        const cycle = (globalTime * ml.speed) % 2;
+        const progress = cycle <= 1 ? cycle : 2 - cycle;
+        const scaled = progress * segCount;
+        const idx = Math.min(segCount - 1, Math.floor(scaled));
+        const frac = scaled - idx;
+        const lx = pts[idx].x + (pts[idx + 1].x - pts[idx].x) * frac;
+        const ly = pts[idx].y + (pts[idx + 1].y - pts[idx].y) * frac;
+
+        const g = ctx.createRadialGradient(lx, ly, 2, lx, ly, 22);
+        g.addColorStop(0, "rgba(255, 244, 168, 0.95)");
+        g.addColorStop(0.5, "rgba(110, 247, 255, 0.45)");
+        g.addColorStop(1, "rgba(110, 247, 255, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawThorns(x, y, r) {
+    ctx.fillStyle = "#1c2d17";
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.85, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Briars & red thorn tips
+    ctx.strokeStyle = "#4d6b38";
+    ctx.lineWidth = 2.5;
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4 + 0.2;
+      const tx = x + Math.cos(ang) * r;
+      const ty = y + Math.sin(ang) * r;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ff5b77";
+      ctx.beginPath();
+      ctx.arc(tx, ty, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawMushroom(x, y, r) {
+    const pulse = 0.88 + 0.16 * Math.sin(globalTime * 3.2 + x);
+    // Toxic spore aura
+    const aura = ctx.createRadialGradient(x, y, 4, x, y, r * 1.45 * pulse);
+    aura.addColorStop(0, "rgba(175, 92, 255, 0.38)");
+    aura.addColorStop(1, "rgba(175, 92, 255, 0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 1.45 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Stem
+    ctx.fillStyle = "#d9d0e8";
+    ctx.fillRect(x - 4, y, 8, 12);
+
+    // Cap
+    ctx.fillStyle = "#a24cff";
+    ctx.beginPath();
+    ctx.arc(x, y + 1, r * 0.72, Math.PI, 0);
 })();
