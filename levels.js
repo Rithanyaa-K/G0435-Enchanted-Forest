@@ -123,6 +123,73 @@
       mushrooms: [],
       branches: [],
       collectibles: [],
+      river: null,
+      darkness: false,
+      lanterns: [],
+      shadows: [],
+      runes: [],
+      guardian: null,
+      memoryPuzzle: null
+    },
+
+    // =========================================================================
+    // LEVEL 3 – The False Lights
+    // =========================================================================
+    {
+      id: 3,
+      name: "The False Lights",
+      objective: "Tell true lights apart from deceptive flickering illusions.",
+      hint: "True lights pulse calmly in gold-cyan with orbiting fireflies. False lights flicker erratically!",
+      timeLimit: 95,
+      health: 0,
+      theme: {
+        bgTop: "#13222e",
+        bgBottom: "#080f18",
+        pathColor: "rgba(130, 145, 200, 0.18)",
+        fogColor: "rgba(165, 130, 255, 0.08)",
+        ambientColor: "#b89bff"
+      },
+      start: { x: 90, y: 300 },
+      shrine: { x: 860, y: 300, radius: 30 },
+      pathWaypoints: [
+        { x: 90, y: 300 },
+        { x: 230, y: 300 },
+        { x: 350, y: 155 },
+        { x: 520, y: 155 },
+        { x: 650, y: 340 },
+        { x: 770, y: 300 },
+        { x: 860, y: 300 }
+      ],
+      trueLights: [
+        { x: 190, y: 300 },
+        { x: 295, y: 215 },
+        { x: 410, y: 150 },
+        { x: 535, y: 175 },
+        { x: 645, y: 305 },
+        { x: 760, y: 300 }
+      ],
+      falseLights: [
+        // Lower false fork
+        { x: 290, y: 395 },
+        { x: 410, y: 470 },
+        { x: 545, y: 470 },
+        // Upper-right false fork
+        { x: 640, y: 130 },
+        { x: 765, y: 120 },
+        // Bottom-right false lure
+        { x: 730, y: 455 }
+      ],
+      trees: [
+        { x: 150, y: 110, r: 34 }, { x: 250, y: 75, r: 32 },
+        { x: 380, y: 300, r: 38 }, { x: 475, y: 305, r: 40 },
+        { x: 560, y: 310, r: 34 },
+        { x: 150, y: 495, r: 34 }, { x: 260, y: 520, r: 32 },
+        { x: 645, y: 520, r: 34 }, { x: 855, y: 115, r: 36 },
+        { x: 860, y: 490, r: 36 }, { x: 470, y: 60, r: 30 }
+      ],
+      rocks: [
+        { x: 635, y: 425, r: 26 }, { x: 685, y: 205, r: 24 },
+        { x: 330, y: 305, r: 22 }, { x: 825, y: 200, r: 22 }
   ];
 
   window.ENCHANTED_LEVELS = LEVELS;
