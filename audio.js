@@ -158,5 +158,46 @@
       this.playTone(392.0, 0.35, "triangle", 0.2, 0);
       this.playTone(587.33, 0.5, "sine", 0.2, 0.06);
       this.playTone(783.99, 0.65, "sine", 0.15, 0.12);
+    }
+
+    playWrongPath() {
+      this.playTone(207.65, 0.25, "sawtooth", 0.1, 0);
+      this.playTone(185.0, 0.34, "sawtooth", 0.1, 0.1);
+    }
+
+    playHit() {
+      this.playTone(146.83, 0.22, "sawtooth", 0.16, 0);
+      this.playTone(110.0, 0.28, "square", 0.11, 0.06);
+    }
+
+    playShrineUnlock() {
+      const chord = [440.0, 554.37, 659.25, 880.0];
+      chord.forEach((f, i) => this.playTone(f, 0.7, "sine", 0.16, i * 0.07));
+    }
+
+    playLevelComplete() {
+      const fanfare = [523.25, 659.25, 783.99, 1046.5];
+      fanfare.forEach((f, i) => {
+        this.playTone(f, 0.55, "triangle", 0.2, i * 0.1);
+        this.playTone(f * 0.5, 0.65, "sine", 0.12, i * 0.1);
+      });
+    }
+
+    playVictory() {
+      const melody = [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5, 1318.51];
+      melody.forEach((f, i) => {
+        this.playTone(f, 0.75, "sine", 0.2, i * 0.13);
+        this.playTone(f * 0.5, 0.85, "triangle", 0.12, i * 0.13);
+      });
+    }
+
+    playGameOver() {
+      const desc = [329.63, 293.66, 261.63, 196.0];
+      desc.forEach((f, i) => {
+        this.playTone(f, 0.45, "triangle", 0.16, i * 0.14);
+      });
+    }
+  }
+
   window.SoundEngine = new SoundEngine();
 })();
