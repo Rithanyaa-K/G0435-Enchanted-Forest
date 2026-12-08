@@ -1124,4 +1124,91 @@
     if (levelData.guardian) {
       drawGuardian(levelData.guardian);
     }
+
+    // 14. Collectibles (Level 5 & 10)
+    for (const c of runtime.collectibles) {
+      if (!c.collected) drawCollectible(c);
+    }
+
+    // 15. Hidden Shrine
+    drawShrine(
+      levelData.shrine.x,
+      levelData.shrine.y,
+      levelData.shrine.radius,
+      runtime.shrineUnlocked,
+      levelData.shrine.isUltimate
+    );
+
+    // 16. Shadow Wraiths (Level 7 & 10)
+    for (const sh of levelData.shadows) {
+      const t = 0.5 + 0.5 * Math.sin(globalTime * sh.speed);
+      const sx = sh.x1 + (sh.x2 - sh.x1) * t;
+      const sy = sh.y1 + (sh.y2 - sh.y1) * t;
+      drawShadowWraith(sx, sy, sh.r);
+    }
+
+    // 17. Player Sprite
+    drawPlayer();
+
+    // 18. Trees (drawn after player slightly for lush canopy depth)
+    for (const t of levelData.trees) {
+      drawTree(t.x, t.y, t.r);
+    }
+
+    // 19. Ripples & Burst Particles
+    drawEffects();
+
+    // 20. Darkness Mask (Level 7 & 10)
+    if (levelData.darkness) {
+      drawDarknessMask();
+    }
+
+    // 21. Ambient Fireflies (always visible on top for magical glow)
+    drawFireflies();
+
+    // 22. Grand Level 10 Victory Beam
+    if (gameState === "finale") {
+      drawFinaleAurora();
+    }
+  }
+
+  // =========================================================================
+  // ENTITY ART RENDERERS (NO PLAIN PLACEHOLDERS)
+  // =========================================================================
+  function drawTree(x, y, r) {
+    // Ground shadow
+    ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
+    ctx.beginPath();
+    ctx.ellipse(x + 4, y + r * 0.45, r * 0.85, r * 0.45, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Trunk
+    ctx.fillStyle = "#3a2719";
+    ctx.beginPath();
+    ctx.roundRect(x - r * 0.2, y - r * 0.1, r * 0.4, r * 0.65, 5);
+    ctx.fill();
+
+    // Layered sway canopy
+    const sway = Math.sin(globalTime * 1.4 + x * 0.05) * 2.2;
+    const layers = [
+      { dx: -r * 0.28 + sway * 0.5, dy: -r * 0.15, rad: r * 0.72, col: "#124231" },
+      { dx: r * 0.28 + sway * 0.5, dy: -r * 0.12, rad: r * 0.68, col: "#17523c" },
+      { dx: sway, dy: -r * 0.38, rad: r * 0.78, col: "#1e664a" },
+      { dx: sway * 1.2, dy: -r * 0.5, rad: r * 0.46, col: "#2a8460" }
+    ];
+    for (const l of layers) {
+      ctx.fillStyle = l.col;
+      ctx.beginPath();
+      ctx.arc(x + l.dx, y + l.dy, l.rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawRock(x, y, r) {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
+    ctx.beginPath();
+    ctx.ellipse(x + 3, y + r * 0.38, r * 0.95, r * 0.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 3, x, y, r);
 })();
