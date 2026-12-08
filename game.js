@@ -348,4 +348,54 @@
     const litCount = runtime.trueLights.filter((l) => l.lit).length;
     const pct = Math.min(100, Math.round((litCount / totalLights) * 100));
     hudProgressFill.style.width = `${pct}%`;
+  }
+
+  // =========================================================================
+  // PARTICLES & EFFECTS
+  // =========================================================================
+  function spawnBurst(x, y, color, count = 16, speed = 95) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = speed * (0.4 + Math.random() * 0.8);
+      runtime.particles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        r: 2 + Math.random() * 3,
+        life: 0.55 + Math.random() * 0.45,
+        maxLife: 1.0,
+        color
+      });
+    }
+  }
+
+  function spawnRipple(x, y, color, maxR = 46) {
+    runtime.ripples.push({ x, y, r: 8, maxR, color, alpha: 0.9 });
+  }
+
+  // =========================================================================
+  // COLLISION HELPERS
+  // =========================================================================
+  function dist(ax, ay, bx, by) {
+    return Math.hypot(ax - bx, ay - by);
+  }
+
+  function resolveCircleObstacle(px, py, pr, ox, oy, or) {
+    const dx = px - ox;
+    const dy = py - oy;
+    const d = Math.hypot(dx, dy);
+    const minDist = pr + or;
+    if (d < minDist && d > 0.0001) {
+      const push = minDist - d;
+      return { x: px + (dx / d) * push, y: py + (dy / d) * push };
+    }
+    if (d <= 0.0001) {
+      return { x: px + minDist, y: py };
+    }
+    return { x: px, y: py };
+  }
+
+  function resolveCircleRect(px, py, pr, rect) {
+    const closestX = Math.max(rect.x, Math.min(px, rect.x + rect.w));
 })();
